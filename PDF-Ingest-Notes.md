@@ -3,6 +3,20 @@
 * Ingest PDF as upload to issue in Hyrax.
 * Ingest PDF as issue
 
+## Coding ingest to work with Hyrax
+
+* Does Hyrax create a file set for each upload, or one for all uploads?
+  - **Each file uploaded to a work gets [its own fileset](https://github.com/samvera/hyrax/blob/master/app/jobs/attach_files_to_work_job.rb#L14).**
+
+* How/where is mime type set on the file set?
+  - Appears to be in [CharacterizeJob](https://github.com/samvera/hyrax/blob/master/app/jobs/characterize_job.rb)?
+
+* How can we mimick or re-use `Hyrax::AttachFilesToWorkJob.perform_now` to attach files to work?
+  * What things need to be done to make file/upload ready?
+    - Likely need to wrap each file's info in `Hyrax::UploadedFile` model (but don't persist these to RDBMS, they are just throw-away).  Make an array of these to pass to the job's perform/perform_now?
+  * What things need to be done to make work ready?
+    - Likely need depositor set.
+
 ## Methodological differences
 
 * Upload is both highly asynchronous and complex, and must use both jobs and actor stack.  There is no way around this.
