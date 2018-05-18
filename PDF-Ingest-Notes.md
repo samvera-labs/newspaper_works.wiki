@@ -7,7 +7,7 @@ pathname = rootpath.join("spec/fixtures/files/page1.tiff")  # a Pathname obj
 work = NewspaperWorks::NewspaperIssue.new
 work.title = ["SciFi Times, January 20, 2042"]
 work.depositor = User.batch_user.user_key
-adapter = NewspaperWorks::Ingest::BaseIngest.new(work)
+adapter = NewspaperWorks::Ingest::NewspaperPageIngest.new(work)
 adapter.ingest(pathname)
 ```
 
