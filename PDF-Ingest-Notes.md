@@ -63,7 +63,7 @@ adapter.ingest(pathname)
 * What is the primary image format to be created for pages?
   - Single page PDF, CCITT compression
   - JP2
-  - TIFF
+  - TIFF (6.0, 8-bit gray scale, 300dpi-400dpi)
 * What derivative formats do we want to store, and how does primary file type choice affect?
 * How do IIIF viewer assumptions affect the above two questions?
 
