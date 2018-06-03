@@ -4,7 +4,7 @@
 require 'newspaper_works'
 rootpath = Pathname.new(Gem::Specification.find_by_name("newspaper_works").gem_dir)
 pathname = rootpath.join("spec/fixtures/files/page1.tiff")  # a Pathname obj
-work = NewspaperWorks::NewspaperPage.new
+work = NewspaperPage.new
 work.title = ["SciFi Times, January 20, 2042"]
 work.depositor = User.batch_user.user_key
 adapter = NewspaperWorks::Ingest::NewspaperPageIngest.new(work)
