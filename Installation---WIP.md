@@ -31,13 +31,13 @@ Files and Installation notes can be found [here](https://projects.iq.harvard.edu
 4. Install ghostscript 
   `sudo apt-get install ghostscript`
 5. Install ImageMagic  
- `sudo apt-get install imagemagic`
+ `sudo apt-get install imagemagick`
 6. Install LibreOffice   
  `sudo apt-get install libreoffice`
-7. Install ffmpeg   
+7. Install ffmpeg (optional)   
  `sudo apt-get install ffmpeg`
 8. Install tesseract  
-  `sudo apt-get install tesseract`
+  `sudo apt-get install tesseract-ocr`
 9. Install redis  
   Instructions and files can be found [here](https://redis.io/download)
 
