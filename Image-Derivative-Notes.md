@@ -28,3 +28,17 @@
         - `Hyrax::FileSetDerivativesService`, _a class that selects what to create (using hydra-derivatives) based on mime-type (which presumes characterization of the work's files is already done)_.
 
 ## How to extend Hyrax Derivative pipeline
+
+* `Hyrax::DerivativeService.services` is an array of plugins.  We can modify this, either by injection or replacement.  Implied: control of order of operations.
+* Most importantly, we should create our own service component (e.g. `NewspaperWorksImageDerivatives`) that is pushed into `Hyrax::DerivativeService.services` in our engine config.
+  - The purpose of this component is implementing image derivatives in #28 that are not thumbnails.
+    - JPEG 2000 NDNP profile.
+    - PDF for each page.
+      - Challenge is meeting NDNP guidelines, we don't want to embed OCR text now (scope creep).
+  - This component can use any derivative-generating implementation we like.
+    - hydra-derivatives, or alternative (e.g. VIPS).
+    - We can choose to use (via hydra-derivatives or directly) OSS JPEG 2000 encoder, if we do not detect presence of kdu_compress.
+    - Our first take for (making/testing) JPEG 2000 should be free/OSS tools?
+* An engine could replace or override the default `FileSetDerivativesService` that Hyrax implements, but this seems like something that could be considered treading on site/app-specific?  If one Hyrax app is hosting newspaper_works and other gems, having an engine override the default may be considered rude?
+  * Maybe, we ought to make it possible and simply document how to do this.
+* RSpec tests might benefit from surgically (and temporarily) overriding the default plugin list with an empty array to speed up certain tests.
