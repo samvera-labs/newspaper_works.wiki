@@ -1,4 +1,4 @@
-## Converting to intermediate netpbm pgm/ppm file
+## Why we need to convert first to intermediate netpbm pgm/ppm file
 
 - ImageMagick on Ubuntu 16.04 does not support JP2.
 - GraphicsMagick does support JP2, but only if jasper is installed, and consumes vast memory.
