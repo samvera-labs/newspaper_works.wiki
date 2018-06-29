@@ -1,4 +1,4 @@
-# Converting to intermediate netpbm pgm/ppm file
+## Converting to intermediate netpbm pgm/ppm file
 
 - ImageMagick on Ubuntu 16.04 does not support JP2.
 - GraphicsMagick does support JP2, but only if jasper is installed, and consumes vast memory.
@@ -10,7 +10,9 @@
     - This is not coming at a particularly _unique_ cost.
 - NetPBM (pgm grayscale, ppm color) is a widely supported, simple format.
   - Supported as input by command-line tools distributed with both OpenJPEG and JasPER.
-- *Plan:*
+
+## General Plan
+
   - Derivative components call imagemagick's `convert` first to create intermediate ppm/pgm tempfile.
     - ppm if color
     - pgm if gray
@@ -21,11 +23,11 @@
         - _This may mean some JP2s from 1-bit sources will be larger than their corresponding TIFF, presuming PackBits encoding is used in the "uncompressed" TIFF_.
     - There will also be a color default.
 
-# Encoding NDNP Profile Grayscale JP2 with Kakadu `kdu_compress`
+## Encoding NDNP Profile Grayscale JP2 with Kakadu `kdu_compress`
 
 
 
-# Encoding NDNP Profile Grayscale JP2 with JasPER `jasper`
+## Encoding NDNP Profile Grayscale JP2 with JasPER `jasper`
 
 ```
 jasper -f out.pgm -F out.jp2 \
@@ -39,7 +41,7 @@ jasper -f out.pgm -F out.jp2 \
   -O mode=real
 ```
 
-# Encoding NDNP Profile Grayscale JP2 with OpenJPEG `image_to_j2k`
+## Encoding NDNP Profile Grayscale JP2 with OpenJPEG `image_to_j2k`
 
 ```
 image_to_j2k -i out.pgm -o out_2k.jp2 \
@@ -47,7 +49,7 @@ image_to_j2k -i out.pgm -o out_2k.jp2 \
   -r 64,53.821,45.249,40,32,26.911,22.630,20,16,14.286,11.364,10,8,6.667,5.556,4.762,4,3.333,2.857,2.500,2,1.667,1.429,1.190,1
 ```
 
-# Encoding Color JP2 with OpenJPEG `image_to_j2k`
+## Encoding Color JP2 with OpenJPEG `image_to_j2k`
 ```
 image_to_j2k -i color.ppm -o color_2k.jp2 \
   -d 0,0 -b 64,64 -n 6 -p RPCL -t 1024,1024 -I -M \
