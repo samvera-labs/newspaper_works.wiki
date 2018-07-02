@@ -28,15 +28,29 @@
 
 ## General Plan
 
-  - Derivative components call imagemagick's `convert` first to create intermediate ppm/pgm tempfile.
-    - ppm if color
-    - pgm if gray
-  - Second stage uses OpenJPEG's `image_to_j2k` tool as preferred JPEG 2000 encoder to output JP2 file.
-    - There will be a default set of settings for grayscale.
-      - Following NDNP.
-      - 1-bit sources will be upsampled to 8-bit grayscale, simply for compliance.
+  - Use OpenJPEG 2.x `opj_compress` binary with fallback to OpenJPEG 1.x binaries for JP2 creation.
+    - Options [here](https://github.com/uclouvain/openjpeg/wiki/DocJ2KCodec).
+      - Options for our case are the same across 1.x and 2.x.
+    - Either is picky about file naming.
+    - Neither will directly read a one-bit (group 4) TIFF, which we might have in some cases.
+  - If we have a 8-bit gray or 24-bit color TIFF source, then create a symbolic link to it in temporary directory, to comply with odd file naming nit.
+    - If the source is one-bit monochrome, call imagemagick's `convert` first to create intermediate pgm (8 bit "gray map") tempfile before calling OpenJPEG binary.
         - _This may mean some JP2s from 1-bit sources will be larger than their corresponding TIFF, presuming PackBits encoding is used in the "uncompressed" TIFF_.
-    - There will also be a color default.
+  - If we output econd stage uses OpenJPEG's `opj_compress` (or fallback `image_to_j2k`) tool as preferred JPEG 2000 encoder to output JP2 file.
+    - Use set of encoder settings described for grayscale and color, respectively.
+      - Grayscale complies with JP2 profile published for NDNP.
+
+## System dependencies
+
+- Ubuntu 16.04 (xenial) or later: 
+  - libopenjp2-tools
+  - imagemagick
+- Ubuntu 14.04 (trusty) and Travis-CI:
+  - libopenjpeg-tools
+  - imagemagick
+- macOS / homebrew: 
+  - openjpeg
+  - imagemagick
 
 ## Encoding NDNP Profile Grayscale JP2 with Kakadu `kdu_compress`
 
