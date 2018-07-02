@@ -64,6 +64,7 @@ opj_compress -i out.pgm -o out_2k.jp2 \
   -r 64,53.821,45.249,40,32,26.911,22.630,20,16,14.286,11.364,10,8,6.667,5.556,4.762,4,3.333,2.857,2.500,2,1.667,1.429,1.190,1
 ```
  - _`image_to_j2k` is fallback (1.x)._
+ - Example shows pgm source file, but TIFF sources supported too, with qualifications.
 
 ## Encoding Color JP2 with OpenJPEG `opj_compress`
 ```
@@ -72,4 +73,5 @@ opj_compress -i color.ppm -o color_2k.jp2 \
   -r 2.4,1.48331273,.91673033,.56657224,.35016049,.21641118,.13374944,.0944,.08266171
 ```
 
+ - Example shows pgm source file, but TIFF sources supported too, with qualifications.
  - _`image_to_j2k` is fallback (1.x)._
