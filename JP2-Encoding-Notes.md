@@ -3,7 +3,22 @@
 - ImageMagick on Ubuntu 16.04 does not support JP2.
 - GraphicsMagick does support JP2, but only if jasper is installed, and consumes vast memory.
 - JasPER binaries (in `jasper` package) do not support reading TIFF.
-- OpenJPEG binaries supports reading TIFF on Ubuntu 14.04, but not on Ubuntu 16.04.
+- OpenJPEG has two versions we may need to deal with:
+  - 2.x — available on Ubuntu 16.04 and later, and Homebrew
+  - 1.x — available on Ubuntu 14.04 (supported) and 16.04 (deprecated, AFIACT), but *not* later Ubuntu (no package).
+  - Binary for encoding is `image_to_j2k` on 1.x and `opj_compress` on 2.x.
+    - Best compatibility for most targets is 2.x
+    - Travis throws a tiny wrench here, only supporting 1.x
+    - We should have a fallback to using `image_to_j2k` when `opj_compress` is not found in PATH.
+      - And we should test this on Ubuntu 16.04 and 14.04.
+- OpenJPEG 1.x binaries supports reading TIFF, with conditions:
+  - `image_to_j2k` (OpenJPEG 1.x) on Ubuntu 16.04 is not compiled with TIFF support.
+    - TIFF support is linked on Ubuntu 14.04, and thus for Travis-CI.
+  - `ojp_compress` is picky about two things with TIFF file inputs:
+    - 1-bit Group 4 TIFFs not supported
+      - Must use intermediate (temp file) output with ImageMagick to NetPBM `pgm` "graymap" file, but this is quick.
+    - Picky about filenames; does not like .TIFF or .tiff extension, wants .tif extension (3 characters).
+      - I plan to use Symbolic links (in /tmp) to route around this.
 - Flushing a bitmap to disk is not necessarily more memory efficient, but it is not likely to be less.
   - Decoding and encoding NetPBM are relatively fast.
   - Intermediate conversion tools like ImageMagick and GraphicsMagick are going to decode to an intermediate representation anyway.
@@ -41,17 +56,20 @@ jasper -f out.pgm -F out.jp2 \
   -O mode=real
 ```
 
-## Encoding NDNP Profile Grayscale JP2 with OpenJPEG `image_to_j2k`
+## Encoding NDNP Profile Grayscale JP2 with OpenJPEG 2.x `opj_compress`
 
 ```
-image_to_j2k -i out.pgm -o out_2k.jp2 \
-  -d 0,0 -b 64,64 -n 6 -p RLCP -t 1024,1024 -I -M \
+opj_compress -i out.pgm -o out_2k.jp2 \
+  -d 0,0 -b 64,64 -n 6 -p RLCP -t 1024,1024 -I -M 1 \
   -r 64,53.821,45.249,40,32,26.911,22.630,20,16,14.286,11.364,10,8,6.667,5.556,4.762,4,3.333,2.857,2.500,2,1.667,1.429,1.190,1
 ```
+ - _`image_to_j2k` is fallback (1.x)._
 
-## Encoding Color JP2 with OpenJPEG `image_to_j2k`
+## Encoding Color JP2 with OpenJPEG `opj_compress`
 ```
-image_to_j2k -i color.ppm -o color_2k.jp2 \
-  -d 0,0 -b 64,64 -n 6 -p RPCL -t 1024,1024 -I -M \
+opj_compress -i color.ppm -o color_2k.jp2 \
+  -d 0,0 -b 64,64 -n 6 -p RPCL -t 1024,1024 -I -M 1 \
   -r 2.4,1.48331273,.91673033,.56657224,.35016049,.21641118,.13374944,.0944,.08266171
 ```
+
+ - _`image_to_j2k` is fallback (1.x)._
