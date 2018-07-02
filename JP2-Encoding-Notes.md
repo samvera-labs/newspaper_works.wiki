@@ -29,7 +29,7 @@
 ## General Plan
 
   - Use OpenJPEG 2.x `opj_compress` binary with fallback to OpenJPEG 1.x binaries for JP2 creation.
-    - Options [here](https://github.com/uclouvain/openjpeg/wiki/DocJ2KCodec).
+    - Options docs in respective man page or found [here](https://github.com/uclouvain/openjpeg/wiki/DocJ2KCodec).
       - Options for our case are the same across 1.x and 2.x.
     - Either is picky about file naming.
     - Neither will directly read a one-bit (group 4) TIFF, which we might have in some cases.
