@@ -1,3 +1,8 @@
+## Relevant pages, works in progress
+
+* [[JP2 Encoding Notes]]
+* [[PDF Encoding Notes]]
+
 ## What Hyrax Does OOTB
 
 * Use mime type of file set (detected from characterization job) to determine which kind of derivatives to create.
