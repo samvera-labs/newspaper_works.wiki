@@ -5,6 +5,7 @@
 
 ## What Hyrax Does OOTB
 
+* *Stores derivatives on filesystem, not in Fedora*.
 * Use mime type of file set (detected from characterization job) to determine which kind of derivatives to create.
 * For purposes of our project, there are only two types of sources:
   - PDF
@@ -18,6 +19,7 @@
 
 ## What Hyrax DOES NOT do OOTB
 
+* Hyrax does not store derivatives in Fedora, and it seems that while Hyrax (or Sufia) may have done so in the past, it does not do this now.  Rather, things are stored on the filesystem according to a deterministic naming convention coded into `Hyrax::DerivativePath`.
 * Hyrax does not create any other image derivative beside thumbnail.
 * Hyrax does not appear to make any derivative choices configurable via declaration.
   - Rather, it is a plugin system, in which you inject your own sequence of services.
