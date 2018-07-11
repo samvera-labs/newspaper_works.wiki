@@ -1,3 +1,9 @@
+## Basic flow
+
+_Uses OpenJPEG 2000 2.x (or 1.x, if necessary), and ImageMagick, as needed._
+
+![Flow diagram for NewspaperWorks::JP2DerivativeService.create_derivatives](https://snag.gy/zgNCty.jpg)
+
 ## Why we need to convert first to intermediate netpbm pgm/ppm file
 
 - ImageMagick on Ubuntu 16.04 does not support JP2.
