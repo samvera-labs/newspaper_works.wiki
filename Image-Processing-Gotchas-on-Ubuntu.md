@@ -12,7 +12,7 @@
 3. OpenJPEG quirks:
   - *Intermediate bitmap files*: an intermediate/temporary bitmap file (pgm) is only created by `NewspaperWorks::JP2DerivativeService` for one-bit monochrome sources (to make OpenJPEG `opj_compress` happy).
     - It appears that OpenJPEG uses libtiff, but won't support all formats (e.g. group 4 compression).
-    - NetPBM (`pgm` grayscale) bitmaps are quick to create.
+    - NetPBM (`pgm` grayscale) bitmaps are quick to create (via imagemagick `convert`).
       - `create_derivatives` method does clean up after its temporary files, including these pgm files.
   - *File naming / extension for source*: OpenJPEG command line tools only like 3-character extensions, like `.tif` but not `.tiff`.
     - `NewspaperWorks::JP2DerivativeService` gets around this by creating symlinks.
