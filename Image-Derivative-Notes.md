@@ -3,6 +3,7 @@
 * [[Derivative Storage Notes]]
 * [[JP2 Encoding Notes]]
 * [[PDF Encoding Notes]]
+* [[Image Processing Gotchas on Ubuntu]]
 
 ## What Hyrax Does OOTB
 
