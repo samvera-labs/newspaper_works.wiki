@@ -1,3 +1,42 @@
+## Using / testing JP2DerivativeService from console
+
+_From `newspaper_works/.internal_test_app` run `rails c test`_
+
+```ruby
+fixture_path = File.join(NewspaperWorks::GEM_PATH, 'spec', 'fixtures', 'files')
+file_set = FileSet.new
+file_set.save
+file_set.id.nil? == false
+jp2_service = NewspaperWorks::JP2DerivativeService.new(file_set)
+path_service = Hyrax::DerivativePath
+
+# A monochrome TIFF
+one_bit_source = File.join(fixture_path, 'page1.tiff')
+jp2_service.create_derivatives(one_bit_source)
+expected = path_service.derivative_path_for_reference(file_set, 'jp2')
+File.exist?(expected) && File.size(expected) > 0
+
+# A gray PDF
+gray_pdf_source = File.join(fixture_path, 'ndnp-sample1.pdf')
+jp2_service.create_derivatives(gray_pdf_source)
+expected = path_service.derivative_path_for_reference(file_set, 'jp2')
+File.exist?(expected) && File.size(expected) > 0
+
+# A color TIFF
+color_source = File.join(fixture_path, '4.1.07.tiff')
+jp2_service.create_derivatives(color_source)
+expected = path_service.derivative_path_for_reference(file_set, 'jp2')
+File.exist?(expected) && File.size(expected) > 0
+
+# An 8-bit gray TIFF
+gray_tiff_source = File.join(fixture_path, 'lowres-gray-via-ndnp-sample.tiff')
+jp2_service.create_derivatives(gray_tiff_source)
+expected = path_service.derivative_path_for_reference(file_set, 'jp2')
+File.exist?(expected) && File.size(expected) > 0
+
+
+```
+
 ## Basic flow
 
 _Uses OpenJPEG 2000 2.x (or 1.x, if necessary), and ImageMagick, as needed._
