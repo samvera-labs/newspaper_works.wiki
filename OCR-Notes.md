@@ -60,4 +60,5 @@ https://github.com/dannnylo/rtesseract
 * IIIF just needs word-coordinate data for consumption (search, annotations)?
 * ALTO could be a storage format for just word-coordinates, if we have a slight "hack" to pretends all text is a single line, in a single block, in a page, all having the same coordinates.  This is silly (and not lossless), but should validate against the XSD.
   - *At the point where we do this, though, we might as well just store the annotation lists and punt on ALTO to backlog user-story?*
+* Possible minimal ALTO that would support either multi-line/multi-block, or hack described above: https://gist.github.com/seanupton/fea9f589dde95bd37fad8367aaa1622d
 
