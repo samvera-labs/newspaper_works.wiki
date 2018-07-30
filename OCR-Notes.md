@@ -10,7 +10,7 @@
 ## We want ALTO, but we have a tenor
 
 * It appeared initially that we could "just use XSLT" to transform hOCR (XHTML) to ALTO.
-  - With existing open-source XSLT, however...
+  - With [existing open-source XSLT](https://github.com/filak/hOCR-to-ALTO), however...
   - ... XSLT 2.0 is not widely supported, which throws a challenge.
 
 ### Requirements to use XSLT 2.0 Transforms
@@ -20,9 +20,9 @@
   - Only realistic XSLT
   - Not only is the "free tools" option a monoculture, it is Java-only.
   - Present solutions to integrate these XSLT 2.0 transforms create three new dependencies for every site:
-    - Saxon (from dpkg)
-    - XSLT transforms (git clone)
-    - Shell scripts to integrate above two tools (git clone)
+    - Saxon (from dpkg/apt)
+    - [XSLT 2.0 Transfroms](https://github.com/filak/hOCR-to-ALTO) (git clone)
+    - [Shell scripts to integrate above two tools](https://github.com/UB-Mannheim/ocr-fileformat) (git clone)
   - This seems like a heavyweight burden to pass to downstream users.
   - Introducing a dependency on external process not easily installed on Ubuntu feels like it has more costs than benefits.
     - More complexity to install for CI.
@@ -31,8 +31,10 @@
 
 ## rtesseract
 
+https://github.com/dannnylo/rtesseract
+
 * Ruby library wrapper around Tesseract 3.0+ CLI.
-* Cannot create ALTO, but does have a really simplistic and clean word-coordinate API.
+* Cannot create ALTO, but does have a really simplistic and clean [word-coordinate API](https://github.com/dannnylo/rtesseract#bounding-box-to-get-words-with-their-positions).
   - Probably insufficient for the ALTO storage model.
     - No `Block <>-- Line <>-- Word` information, that is lost from hOCR.
     - No word-confidence data.
