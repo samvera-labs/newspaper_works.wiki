@@ -54,6 +54,8 @@ https://github.com/dannnylo/rtesseract
   - this introduces errors into the output, bogus tokens/words.
 * Specifically, those modes do not seem to detect columns when columns are
   separated by vertical paste-up rule/line (ubiquitous in historic newspaper typesetting).
+* This is the most comprehensive treatment I have seen on the subject of OCR of newspaper works (using line segmentation pre-processing, cutting image, OCR segments, stitch back together): https://github.com/artunit/ossocr/
+  - We may presume that any OCR of materials needing this complexity should be done prior to ingest?
 
 ## IIIF needs vs. ALTO preservation needs
 
