@@ -61,3 +61,16 @@
         * container — returns identifier for container (reel).
         * publication — returns name of publication, possibly including location
 - [ ] Page Ingest, TBD. _More to be described here..._
+  - Need something that creates an intermediate representation of the page, which has:
+    - Path to master
+    - Paths to each derivative, by name
+    - Page number, which can and should be *extracted from PDF-embedded XMP*, as preferred first source, and _only when not available, fall back to use of numeric order of the reference to the page file(s) group inside the issue manifest XML_.
+    - Reference to parent issue.
+
+#### Goals for intermediate objects:
+
+* Objects that look a lot like the model objects they are getting imported into.
+* Avoid directly creating model objects, and any baggage associated with that.
+* Objects that can be easily enumerated over in an natural, idiomatic way.
+* Ability to generalize much of the ingest process as a copy of metadata from like-schema objects, and a standard interface to get and import derivatives for works, as they are created.
+* Smaller components, looser coupling, contract-driven (where the metadata schema is the contract as much as possible, 1:1).
