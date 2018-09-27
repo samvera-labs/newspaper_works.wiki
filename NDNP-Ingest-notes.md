@@ -1,3 +1,14 @@
+## Expectations of Process
+
+* First phase focused on fully-functional import, presumed enumeration over a single batch.
+* No initial emphasis on performance or concurrent import.
+* Building a de-coupled set of components:
+  - reading NDNP-modeled content into Ruby objects that can be traversed and used;
+  - Copying metadata, files into respective places of persistence (ActiveFedora for metadata, master to FC, Solr; Derivatives to filesystem).
+  - For now, presuming standard ActiveFedora mechanisms for saving, where persistence and indexing are coupled serially; later we may consider alternatives to this, if necessary.
+* Focus user stories on issues and pages.
+* Presume we have or create a publication (`NewspaperTitle`) work as the parent for issue ingest.
+
 ## Goals
 
 1. Be able to ingest existing batches of newspaper content previously exported for NDNP purposes.
@@ -66,6 +77,7 @@
     - Paths to each derivative, by name
     - Page number, which can and should be *extracted from PDF-embedded XMP*, as preferred first source, and _only when not available, fall back to use of numeric order of the reference to the page file(s) group inside the issue manifest XML_.
     - Reference to parent issue.
+- [ ] Container (Reel) ingest should be considered a lower-priority refinement, as we want to focus on ingest of issue first, and then make associations to Reel once everything works with issue ingest.
 
 #### Goals for intermediate objects:
 
@@ -74,3 +86,4 @@
 * Objects that can be easily enumerated over in an natural, idiomatic way.
 * Ability to generalize much of the ingest process as a copy of metadata from like-schema objects, and a standard interface to get and import derivatives for works, as they are created.
 * Smaller components, looser coupling, contract-driven (where the metadata schema is the contract as much as possible, 1:1).
+* Issue objects likely reference an object that looks like a publication/title.  We only use this if we are creating a title not already in the system.  We must presume that the spelled name of publication as spelled in batch and file metadata is consistent.
