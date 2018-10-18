@@ -87,3 +87,43 @@
 * Ability to generalize much of the ingest process as a copy of metadata from like-schema objects, and a standard interface to get and import derivatives for works, as they are created.
 * Smaller components, looser coupling, contract-driven (where the metadata schema is the contract as much as possible, 1:1).
 * Issue objects likely reference an object that looks like a publication/title.  We only use this if we are creating a title not already in the system.  We must presume that the spelled name of publication as spelled in batch and file metadata is consistent.
+
+## NDNP Batch Notes
+In the process of putting together the test batch files, some idiosyncracies have come to light, this section lists concerns, thoughts, gotchas, etc.
+
+#### Use directory contents or XML to enumerate objects?
+In general, batches SHOULD contain XML files that enumerate the contents of the directories. Specifics below...
+
+:question: Should we rely on these XML manifests, or just iterate over the contents of the directory?
+
+**Batch**
+* The _parent_ directory of a `NewspaperTitle` MAY contain one or more XML files that enumerates issues and sometimes reels in the batch. ([Example](https://github.com/marriott-library/newspaper_works_fixtures/blob/master/spec/fixtures/files/ndnp/batch_test_ver01/data/BATCH.xml))
+    * The list of issues may span more than one XML file. 
+    * There may be a duplicate copy of the issue/reel list (typically ending in `_1.xml`), the primary difference seeming to be use of namespaces in the XML.
+
+**NewspaperTitle**
+* The `NewspaperTitle` directory (usually names using the title's LCCN) typically DOES NOT contain an XML manifest file.
+
+**NewspaperContainer**
+* The first child-level sub-directories of a `NewspaperTitle` should correspond to microfilm reels (`NewspaperContainer`).
+
+* The `NewspaperContainer` directory MAY contain an XML manifest file that enumerates all of the microfilm target or "title card" images in the directory. ([Example](https://github.com/marriott-library/newspaper_works_fixtures/blob/master/spec/fixtures/files/ndnp/batch_test_ver01/data/sn84038814/00279557177/00279557177.xml))
+    * This XML file DOES NOT list issues. 
+    * There may be a duplicate copy of the target list (typically ending in `_1.xml`), the primary difference seeming to be use of namespaces in the XML and additional technical metadata.
+
+**NewspaperIssue**
+* The first child-level sub-directories of a `NewspaperContainer` should correspond to issues (`NewspaperIssue`).
+
+* The `NewspaperIssue` directory SHOULD contain an XML manifest file that enumerates all of page images. ([Example](https://github.com/marriott-library/newspaper_works_fixtures/blob/master/spec/fixtures/files/ndnp/batch_test_ver01/data/sn84038814/00279557177/00279557177.xml))
+    * There may be a duplicate copy of the page list (typically ending in `_1.xml`), the primary difference seeming to be use of namespaces in the XML and additional technical metadata.
+    * :question: Should we store the XML manifest as a file on the `NewspaperIssue` object?
+
+**NewspaperPage**
+* Each unique filename root in the `NewspaperIssue` directory corresponds to a `NewspaperPage` object.
+
+* A `NewspaperPage` MAY have a TIFF, PDF, JP2, or ALTO version, which can be determined by the file extension.
+    * The presence of each of these versions _cannot_ be assumed.
+
+* The filename order of files in the `NewspaperIssue` directory MAY correspond to the page order.
+   * _In some cases, the filename order **DOES NOT** correspond to the correct page order!!!_
+   * The order of the files in the manifest XML file SHOULD correspond to the page order. The `<structMap>` element contains the most reliable page order. (TODO: check this!)
