@@ -109,12 +109,14 @@ In general, batches SHOULD contain XML files that enumerate the contents of the 
 
 * The `NewspaperContainer` directory MAY contain an XML manifest file that enumerates all of the microfilm target or "title card" images in the directory. ([Example](https://github.com/marriott-library/newspaper_works_fixtures/blob/master/spec/fixtures/files/ndnp/batch_test_ver01/data/sn84038814/00279557177/00279557177.xml))
     * This XML file DOES NOT list issues. 
+    * This XML file contains some useful metadata that can be set on the object (see [mapping](https://github.com/marriott-library/newspaper_works/wiki/NDNP-XML-to-NewspaperWorks-metadata-profile-mapping#newspapercontainer)).
     * There may be a duplicate copy of the target list (typically ending in `_1.xml`), the primary difference seeming to be use of namespaces in the XML and additional technical metadata.
 
 **NewspaperIssue**
 * The first child-level sub-directories of a `NewspaperContainer` should correspond to issues (`NewspaperIssue`).
 
 * The `NewspaperIssue` directory SHOULD contain an XML manifest file that enumerates all of page images. ([Example](https://github.com/marriott-library/newspaper_works_fixtures/blob/master/spec/fixtures/files/ndnp/batch_test_ver01/data/sn84038814/00279557177/00279557177.xml))
+    * This XML file contains some useful metadata that can be set on the object (see [mapping](https://github.com/marriott-library/newspaper_works/wiki/NDNP-XML-to-NewspaperWorks-metadata-profile-mapping#newspaperissue)).
     * There may be a duplicate copy of the page list (typically ending in `_1.xml`), the primary difference seeming to be use of namespaces in the XML and additional technical metadata.
     * :question: Should we store the XML manifest as a file on the `NewspaperIssue` object?
 
@@ -123,6 +125,7 @@ In general, batches SHOULD contain XML files that enumerate the contents of the 
 
 * A `NewspaperPage` MAY have a TIFF, PDF, JP2, or ALTO version, which can be determined by the file extension.
     * The presence of each of these versions _cannot_ be assumed.
+    * The ALTO XML file contains some useful metadata that can be set on the object (see [mapping](https://github.com/marriott-library/newspaper_works/wiki/NDNP-XML-to-NewspaperWorks-metadata-profile-mapping#newspaperpage)).
 
 * The filename order of files in the `NewspaperIssue` directory MAY correspond to the page order.
    * _In some cases, the filename order **DOES NOT** correspond to the correct page order!!!_
