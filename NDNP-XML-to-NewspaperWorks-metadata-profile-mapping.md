@@ -15,10 +15,11 @@ source (xpath) | metadata field property
 `//ndnp:reelTechMD/ndnp:startDate`           | `publication_date_start`
 `//ndnp:reelTechMD/ndnp:endDate`             | `publication_date_end`
 
-**NewspaperContainer** target file
+**Microfilm digitization target file:**
+
 source (xpath) | metadata field property 
------------------------------------ | -----------------------------------------------------
-`//sourceImageInformation/fileName` | `filename`
+-------------------------------------------- | --------------------------------------------
+`//sourceImageInformation/fileName`          | `filename`
 
 ### NewspaperIssue
 source (xpath) | metadata field property 
