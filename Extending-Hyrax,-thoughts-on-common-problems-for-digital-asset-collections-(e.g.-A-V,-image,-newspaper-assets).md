@@ -6,6 +6,7 @@ _...in regard to extending Hyrax to meet the needs of these application categori
 * We are working on file CRUD APIs (adapter of work object) to simplify file attachment and fetching, both for derivatives and primary file.  Is anyone else trying to tackle this kind of abstraction in other place in the community?
 * Fedora Commons tuning, are there standard practices for large files that ought to be used everywhere (e.g. disabling content-addressable SHA signatures).
 * Large file upload, resumable?  Is anyone using tus.io, or similar?
+* Unsure if newspaper content front-end will require HTTP range requests, since each page is likely to be requested in whole, individually (w/ IIIF viewer), but it would be ideal that file-CRUD APIs support byte-range fetching from files (whether original or derivative)?
 
 ### Derivatives and Characterization
 
