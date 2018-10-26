@@ -7,6 +7,8 @@ _...in regard to extending Hyrax to meet the needs of these application categori
 * Fedora Commons tuning, are there standard practices for large files that ought to be used everywhere (e.g. disabling content-addressable SHA signatures).
 * Large file upload, resumable?  Is anyone using tus.io, or similar?
 * Unsure if newspaper content front-end will require HTTP range requests, since each page is likely to be requested in whole, individually (w/ IIIF viewer), but it would be ideal that file-CRUD APIs support byte-range fetching from files (whether original or derivative)?
+* Multi-file works vs. storing derivatives on single-file work?
+* Handling derivative download, we [supplement Hyrax with this override](https://github.com/marriott-library/newspaper_works/blob/master/app/views/hyrax/file_sets/_actions.html.erb#L35-L42) in newspaper_works.
 
 ### Derivatives and Characterization
 
