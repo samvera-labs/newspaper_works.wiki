@@ -4,6 +4,8 @@ _...in regard to extending Hyrax to meet the needs of these application categori
 ### File import and handling?
 
 * We are working on file CRUD APIs (adapter of work object) to simplify file attachment and fetching, both for derivatives and primary file.  Is anyone else trying to tackle this kind of abstraction in other place in the community?
+  - Related: is there any kind of consensus community guideline for when a work should model/persist its contingent file components as a multi-file work vs. storing a single primary file/fileset (single-file work) with multiple derivatives?
+    - _e.g. we store OCR text files as derivative, but could choose to make a multi-(file+fileset) work._
 * Fedora Commons tuning, are there standard practices for large files that ought to be used everywhere (e.g. disabling content-addressable SHA signatures).
 * Large file upload, resumable?  Is anyone using tus.io, or similar?
 * Unsure if newspaper content front-end will require HTTP range requests, since each page is likely to be requested in whole, individually (w/ IIIF viewer), but it would be ideal that file-CRUD APIs support byte-range fetching from files (whether original or derivative)?
