@@ -20,6 +20,16 @@ attachment.derivatives.attach('path/to/page1-alto.xml')
 attachment.derivatives.attach('path/to/page1.jp2')
 ```
 
+#### Pros: 
+- Simplest calling interface for authors of new ingest processes.
+- We are not obligated to use default actor stack (not sure if this is a pro or con).
+
+#### Cons:
+- We cannot re-use default actor stack OOTB.
+- We cannot re-use `AttachFilesToWorkJob` from Hyrax OOTB, without re-using only pieces, and mimicking others.
+- Requires more mimicry and less re-use of OOTB Hyrax components.  The list of things to re-implement by mimcry gets big enough for blind spots despite the simplicity advantage of the calling interface versus the assign-all-then-commit-everything approach below.
+- More likely as consequence of above to have implementation rough edges causing additional risk of incomplete ingest and time-consuming repeat?
+
 ### Assign for attachment semantics, implementation note:
 _This may require writing a custom component to address pre-made derivatives injected somehow into the Hyrax async jobs that create primary filesets, and calling would look (a bit, not exactly) like Shrine `.assign` approach._  It might look like:
 
@@ -47,6 +57,16 @@ attachment.derivatives.assign('path/to/page1.jp2')
 attachment.commit!
 ```
 
+#### Pros: 
+- In behavior, closest to OOTB Hyrax (e.g. uploading through a browser).
+- Less likely to have implementation blind-spots that create rough edges, or lack of fit-finish.
+  - Therefore mitigate additional risk of incomplete ingest and time-consuming repeat?
+
+
+#### Cons:
+- We are able/obligated to use default actor stack (not sure if this is a pro or con).
+- Enables less mimicry and more re-use of OOTB Hyrax components.
+- Requires us to hook into result of async job with a callback on fileset creation to deal with pre-made derivatives; this is some additional implementation complexity that may be harder to test.
 
 ## Older notes, need editing TBD...
 
