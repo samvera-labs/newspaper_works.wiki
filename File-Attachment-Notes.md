@@ -1,3 +1,55 @@
+## Notes on attachment APIs
+
+### Observations about popular generalized Ruby attachment APIs
+_In comparing ActiveStorage to Shrine, re: calling semantics for attach, some brief conclusions:_
+
+1. ActiveStorage really only has `.attach` method semantics that appear synchronous.  I'm not sure if some of the uploader components that it uses for backends do things asynchronously (I presume that might happen, if you upload to app server, and it has an obligation to upload to something like S3).  I'm not sure, but whatever it does under the hood, there's no interface-level dichotomy between mark-for-attachment and attach-now.
+2. `Shrine::Attacher` is conceptually similar in idea to what I'm trying to do with adapter-around-work.  It has two different methods: (a) `.assign` which stages attachment by making a copy to a temporary file in a cache directory, only to be flushed to storage when the record (work) to which it is attached is saved (presumably with callbacks); (b) `.store!` and `.set` methods, which skips staging/marking and stores the file, then attaches it, in two methods.
+
+### Store-now calling semantics
+
+*Adapter of work stores attachments; imperative, mostly synchronous.*
+
+```ruby
+page = NewspaperPage.new
+page.title = ['Page 1']
+page.save!
+attachment = NewspaperWorks::Data::WorkFile.of(page)
+attachment.attach('path/to/page1-primary.tiff')
+attachment.derivatives.attach('path/to/page1-alto.xml')
+attachment.derivatives.attach('path/to/page1.jp2')
+```
+
+### Assign for attachment semantics, implementation note:
+_This may require writing a custom component to address pre-made derivatives injected somehow into the Hyrax async jobs that create primary filesets, and calling would look (a bit, not exactly) like Shrine `.assign` approach._  It might look like:
+
+```ruby
+page = NewspaperPage.new
+page.title = ['Page 1']
+page.save!
+attachment = NewspaperWorks::Data::WorkFile.of(page)
+attachment.assign('path/to/page1-primary.tiff')
+attachment.derivatives.assign('path/to/page1-alto.xml')
+attachment.derivatives.assign('path/to/page1.jp2')
+# calling the commit! method below will:
+#   - Create environment for all remote file uploads
+#   - Invoke default actor stack
+#     - And by consequence use AttachFilesToWorkJob
+#     - Somehow to which we inject a callback to deal with
+#        pre-made derivatives only after we have a fileset id
+#  - Everything that needs to be saved, is saved.
+#  - Things like derivatives, visibility, characterization, etc.
+#     are all dealt with asychronously, just like an upload
+#     through browser would be, via Hyrax.
+#  - This puts bulk of the work on the async processes,
+#     so that may influence where one allocates horsepower
+#     (RAM, CPU) for a big ingest process.
+attachment.commit!
+```
+
+
+## Older notes, need editing TBD...
+
 Hyrax `AttachFilesToWorkJob` simply adds a fileset+file to a work.
 The simple way to leverage Hyrax for file attachment is with this job, which has the following implications:
 
