@@ -26,8 +26,8 @@ Looking to quickly and easily deploy a Newspaper Works development/test environm
 ## Setting up the environment 
 
 1. Install Ruby (2.4), rbnev, Nginx, and Database (MySQL or Postgres) 
-* [Ubuntu 18.04 LTS (recommended)](https://gorails.com/deploy/ubuntu/18.04) 
-* [Ubuntu 16.04 LTS](https://gorails.com/deploy/ubuntu/16.04) 
+* [Ubuntu 18.04 LTS](https://gorails.com/deploy/ubuntu/18.04) 
+* [Ubuntu 16.04 LTS (recommended)](https://gorails.com/deploy/ubuntu/16.04) 
 2. Install FITS   
 Files and Installation notes can be found [here](https://projects.iq.harvard.edu/fits/get-started-using-fits)
 3. Install poppler-utils     
