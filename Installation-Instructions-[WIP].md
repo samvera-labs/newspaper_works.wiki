@@ -1,6 +1,9 @@
 # Note
 This software is still under development so the installation instructions here might not be up to date with the latest release. The instructions provide the necessary information to implement a test environment. Currently, these instructions are not intended to be used for deploying the application in a production environment. 
 
+## Development Environment 
+Looking to quickly and easily deploy a Newspaper Works development/test environment? Check out our [newspaper works vagrant box](https://github.com/marriott-library/samvera-vagrant) 
+
 # System Requirements
 * [Ruby 2.4](https://www.ruby-lang.org/en/)
 * [Rails 5.1.6](https://rubyonrails.org/)
