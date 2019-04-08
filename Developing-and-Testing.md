@@ -1,5 +1,5 @@
-# Installation/Testing
-Integrating newspaper_works in your application
+# Installing and Testing
+Integrating newspaper_works in your Hyrax 2.5 application.
 
 Your Hyrax 2.5 based application can extend and utilize `newspaper_works`
 
