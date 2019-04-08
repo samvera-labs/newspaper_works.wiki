@@ -1,4 +1,4 @@
-The Newspaper_works project began in early 2016 when members from the Boston Public Library and the J. Willard Marriott Library began meeting to discuss developing newspapers specific functionality based on the Samvera framework. These meetings resulted in the drafting of the [Historical Newspapers in Hydra: Building a platform to restore access to cultural treasures](https://www.imls.gov/sites/default/files/grants/lg-70-17-0043-17/proposals/lg-70-17-0043-17-preliminary-proposal.pdf) which was ultimately awarded in 2017. 
+The Newspaper_works project began in early 2016 when members from the Boston Public Library and the J. Willard Marriott Library, University of Utah began meeting to discuss developing newspapers specific functionality based on the Samvera framework. These meetings resulted in the drafting of the [Historical Newspapers in Hydra: Building a platform to restore access to cultural treasures](https://www.imls.gov/sites/default/files/grants/lg-70-17-0043-17/proposals/lg-70-17-0043-17-preliminary-proposal.pdf) which was ultimately awarded in 2017. 
 
 # Credits
 ## Sponsoring Organizations
