@@ -3,6 +3,9 @@ Integrating newspaper_works in your application
 
 Your Hyrax 2.5 based application can extend and utilize `newspaper_works`
 
+## Newspaper_works testing site 
+A public instance of the Newspaper_works gem is available for testing [here](https://newspaperworks.digitalnewspapers.org/). **Note** the public site may not be the latest release of the gem.
+
 ## Extending, Using
 
 * Add `gem 'newspaper_works', :git => 'https://github.com/marriott-library/newspaper_works.git'`
@@ -15,11 +18,6 @@ Your Hyrax 2.5 based application can extend and utilize `newspaper_works`
 _See [wiki](https://github.com/marriott-library/newspaper_works/wiki)_.
 
 ### Application/Site Specific Configuration
-
-
-## Basic Model Use (console)
-
-_More here soon!_
 
 ## Application/Site Specific Configuration
 * In order to use some fields in forms, you will want to make sure you
@@ -59,23 +57,30 @@ and configure that username in the
     desired run after this object lifecycle event.
 
 ## Development and Testing with Vagrant
-* clone samvera-vagrant
-  - `git clone https://github.com/marriott-library/samvera-vagrant.git`
 
-* Start vagrant box provisioning
-  - `cd samvera-vagrant && vagrant up`
+### Host System Requirements (install these before proceeding)
 
+* [Vagrant](https://www.vagrantup.com/) version 1.8.3+
+* [VirtualBox](https://www.virtualbox.org/) version 5.1.38+
+
+### Test Environment Setup (provisioning of virtual machine)
+
+1. Clone newspaper works samvera-vagrant `git clone https://github.com/marriott-library/samvera-vagrant.git`
+2. Change the directory to the repository `cd samvera-vagrant`
+3. Provision vagrant box by running `vagrant up`
+4. Shell into the machine with `vagrant ssh` or `ssh -p 2222 vagrant@localhost`
+
+### Using/testing the Newspaper_works application with Vagrant
+* Ensure you're in the samvera-vagrant directory
+* Start vagrant box provisioning (incase you have not provisioned the virtual machine)
+  - `vagrant up`
 * Shell into vagrant box **three times**
   - `vagrant ssh`
-
 * First shell (start fcrepo_wrapper)
   - `cd /home/ubuntu/newspaper_works fcrepo_wrapper --config config/fcrepo_wrapper_test.yml`
-
 * Second shell (start solr_wrapper)
   - `cd /home/ubuntu/newspaper_works solr_wrapper --config config/solr_wrapper_test.yml`
-
 * Third shell testing and development
-
 * Run spec tests
   - `cd /home/ubuntu/newspaper_works rake spec`
 * Run rails console
