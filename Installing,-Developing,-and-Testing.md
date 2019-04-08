@@ -1,7 +1,7 @@
 # Installing, Developing, and Testing
 Integrating newspaper_works in your Hyrax 2.5 application.
 
-Your Hyrax 2.5 based application can extend and utilize `newspaper_works`
+Your [Hyrax 2.5](https://github.com/samvera/hyrax) based application can extend and utilize `newspaper_works`
 
 ## Newspaper_works testing site 
 A public instance of the Newspaper_works gem is available for testing [here](https://newspaperworks.digitalnewspapers.org/). **Note** the public site may not be the latest release of the gem.
