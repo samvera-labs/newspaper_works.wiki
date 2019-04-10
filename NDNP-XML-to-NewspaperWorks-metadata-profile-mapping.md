@@ -26,7 +26,7 @@ source (xpath) | metadata field property
 -------------------------------------------- | --------------------------------------------
 `//MODS:identifier[@type='lccn']`            | `lccn`
 `//MODS:detail[@type='volume']/MODS:number`  | `volume`
-`//MODS:detail[@type='issue']/MODS:number`   | `issue`
+`//MODS:detail[@type='issue']/MODS:number`   | `issue_number`
 `//MODS:detail[@type='edition']/MODS:number` | `edition`
 `//MODS:originInfo/MODS:dateIssued`          | `publication_date`
 `//MODS:physicalLocation/@displayLabel`      | `held_by`
