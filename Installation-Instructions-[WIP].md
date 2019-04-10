@@ -4,6 +4,12 @@ This software is still under development so the installation instructions here m
 ## Development Environment 
 Looking to quickly and easily deploy a Newspaper Works development/test environment? Check out our [newspaper works vagrant box](https://github.com/marriott-library/samvera-vagrant) 
 
+## Assumptions
+The installation instructions below assume the following:
+* This is a clean [Hyrax](https://github.com/samvera/hyrax) installation
+* Your production environment is [Ubuntu 16.04 LTS](http://releases.ubuntu.com/16.04/)
+
+
 # System Requirements
 * [Ruby 2.4](https://www.ruby-lang.org/en/)
 * [Rails 5.1.6](https://rubyonrails.org/)
@@ -23,32 +29,68 @@ Looking to quickly and easily deploy a Newspaper Works development/test environm
 
 # Getting Started
 
-## Setting up the environment 
+## Setting up the environment and installing dependencies
 
-1. Install Ruby (2.4), rbnev, Nginx, and Database (MySQL or Postgres) 
+1. Install Ruby (2.5.3),rbnev, Nginx, Rhusion Passenger, rails (5.1.6), and Database (MySQL or Postgres) 
 * [Ubuntu 18.04 LTS](https://gorails.com/deploy/ubuntu/18.04) 
 * [Ubuntu 16.04 LTS (recommended)](https://gorails.com/deploy/ubuntu/16.04) 
 2. Install FITS   
 Files and Installation notes can be found [here](https://projects.iq.harvard.edu/fits/get-started-using-fits)
-3. Install poppler-utils     
+3. Install poppler-utils  
   `sudo apt-get install poppler-utils`
-4. Install ghostscript 
+4. Install ghostscript  
   `sudo apt-get install ghostscript`
 5. Install ImageMagic  
- `sudo apt-get install imagemagick`
-6. Install LibreOffice   
+  `sudo apt-get install imagemagick`
+6. Install graphicsmagick  
+  `sudo apt-get install graphicsmagick`
+7. Install LibreOffice   
  `sudo apt-get install libreoffice`
-7. Install ffmpeg (optional)   
- `sudo apt-get install ffmpeg`
-8. Install tesseract  
+8. Install ffmpeg (optional)   
+  `sudo apt-get install ffmpeg`  
+9. Install TesseractOCR  
   `sudo apt-get install tesseract-ocr`
-9. Install libcurl3  
+10. Install libcurl3  
   `sudo apt-get install libcurl3`
-10. Install redis  
+11. Install redis  
   Instructions and files can be found [here](https://redis.io/download)
+12. Install jetty9  
+  `sudo apt-get install jetty9`
+13. Install wget  
+  `sudo apt-get install wget`
+
+## Deploying Fedora Commons 4.7.5
+These instructions assume that you will be deploying Fedora Commons using a jetty9
+
+1. Download Fedora Commons 4.7.5 to the jetty9 webapps directory  
+  `cd /usr/local/jetty9/webapps && sudo wget https://github.com/fcrepo4/fcrepo4/releases/download/fcrepo-4.7.5/fcrepo-webapp-4.7.5.war`
+2. Update the jetty9 configuration for Fedora Commons  
+`sudo nano /etc/default/jetty9`
+
+`
+JAVA_OPTIONS="-Xmx3096m"
+JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.modeshape.configuration=classpath:/config/jdbc-mysql/repository.json"
+JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.home=/[path/to/storage/system]"
+`
+3. Restart jetty9  
+  `sudo service jetty9 restart`
+
+## Deploying Apache Solr
+
+1. Change directory to /opt   
+  `cd /opt`
+2. Download Apache Solr 7.7.1
+  `wget https://www.apache.org/dist/lucene/solr/7.7.1/solr-7.7.1.tgz`
+3. untar solr-7.7.1.tgz
+  `tar xzf solr-7.7.1.tgz.tgz solr-7.7.1/bin/install_solr_service.sh --strip-components=2`
+4. Run the default Apache Solr installation script  
+  `sudo bash ./install_solr_service.sh solr_7.7.1.tgz`
+5. Start Apache solr  
+  `sudo service solr start`
 
 
-## Installing NewspaperWorks
+## Installing Newspaper_works
 
-1. 
+1. Create a new rails application  
+  `rails _5.1.6_ new my_newspaper_application`
 2. 
