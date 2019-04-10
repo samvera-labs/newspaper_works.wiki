@@ -6,7 +6,7 @@ Looking to quickly and easily deploy a Newspaper Works development/test environm
 
 ## Assumptions
 The installation instructions below assume the following:
-* This is a clean [Hyrax](https://github.com/samvera/hyrax) installation
+* This is a clean [Hyrax 2.5](https://github.com/samvera/hyrax) installation
 * Your production environment is [Ubuntu 16.04 LTS](http://releases.ubuntu.com/16.04/)
 
 
@@ -72,6 +72,7 @@ JAVA_OPTIONS="-Xmx3096m"
 JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.modeshape.configuration=classpath:/config/jdbc-mysql/repository.json"
 JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.home=/[path/to/storage/system]"
 `
+
 3. Restart jetty9  
   `sudo service jetty9 restart`
 
@@ -93,4 +94,12 @@ JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.home=/[path/to/storage/system]"
 
 1. Create a new rails application  
   `rails _5.1.6_ new my_newspaper_application`
-2. 
+2. Add the following to your applications Gemfile  
+   ```
+   gem 'hyrax', '2.5'  
+   gem 'mysql2', '0.5.2'  
+   gem 'newspaper_works', git: 'https://github.com/marriott-library/newspaper_works.git'  
+   ```
+3. Run bundle install
+  `bundle install`
+4. 
