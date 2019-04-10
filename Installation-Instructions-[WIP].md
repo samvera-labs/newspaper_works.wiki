@@ -9,7 +9,6 @@ The installation instructions below assume the following:
 * This is a clean [Hyrax 2.5](https://github.com/samvera/hyrax) installation
 * Your production environment is [Ubuntu 16.04 LTS](http://releases.ubuntu.com/16.04/)
 
-
 # System Requirements
 * [Ruby 2.5.3](https://www.ruby-lang.org/en/)
 * [Rails 5.1.6](https://rubyonrails.org/)
@@ -26,14 +25,13 @@ The installation instructions below assume the following:
 * [Tesseract](https://github.com/tesseract-ocr/tesseract)
 * [libcurl3](https://packages.ubuntu.com/search?keywords=libcurl3)
 
-
 # Getting Started
 
 ## Setting up the environment and installing dependencies
 
 1. Install Ruby (2.5.3),rbnev, Nginx, Rhusion Passenger, rails (5.1.6), and Database (MySQL or Postgres) 
-* [Ubuntu 18.04 LTS](https://gorails.com/deploy/ubuntu/18.04) 
-* [Ubuntu 16.04 LTS (recommended)](https://gorails.com/deploy/ubuntu/16.04) 
+    * [Ubuntu 18.04 LTS](https://gorails.com/deploy/ubuntu/18.04) 
+    * [Ubuntu 16.04 LTS (recommended)](https://gorails.com/deploy/ubuntu/16.04) 
 2. Install FITS   
 Files and Installation notes can be found [here](https://projects.iq.harvard.edu/fits/get-started-using-fits)
 3. Install poppler-utils  
@@ -77,7 +75,8 @@ These instructions assume that you will be deploying Fedora Commons using a jett
     ```
 3. Restart jetty9 service  
   `sudo service jetty9 restart`
-
+4. Verify that Fedora Commons is running  
+  `curl 127.0.0.1:8080/fedora-4.7.5/rest/`
 ## Deploying Apache Solr
 
 1. Change directory to /opt   
@@ -90,7 +89,8 @@ These instructions assume that you will be deploying Fedora Commons using a jett
   `sudo bash ./install_solr_service.sh solr_7.7.1.tgz`
 5. Start Apache solr  
   `sudo service solr start`
-
+6. Verify solr is running  
+  `curl 127.0.0.1:8983/solr/` 
 
 ## Installing Newspaper_works
 
@@ -101,14 +101,29 @@ These instructions assume that you will be deploying Fedora Commons using a jett
    gem 'hyrax', '2.5'  
    gem 'mysql2', '0.5.2'  
    gem 'sidekiq'
+   gem 'riiif'
    gem 'hydra-role-management'
    gem 'newspaper_works', git: 'https://github.com/marriott-library/newspaper_works.git'  
    ```
 3. Run bundle install
   `bundle install`
-4. Run generators in the following sequence:    
-    ```
+4. Ensure that the Fedora.yml and Solr.yml files are properly configured to reflect the environment variables.
+5. Run generators in the following sequence:    
+     ```
      generate 'hyrax:install', '-f'
      generate 'roles'
      generate 'newspaper_works:install'
-     ```
+      ```
+6. Update Hyrax initializer file  
+   `nano config/initializers/hyrax.rb` . 
+    set the following attributes  
+
+   ```
+    config.work_requires_files = false
+    config.iiif_image_server = true
+    config.fits_path = /location/of/fits.sh
+   ```
+7. Update the Hyrax production environment variable   
+    `nano config/environments/production.rb`  
+     set the following attributes   
+    `config.public_file_server.enabled = true` 
