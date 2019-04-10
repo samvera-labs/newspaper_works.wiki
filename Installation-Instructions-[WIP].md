@@ -115,7 +115,7 @@ These instructions assume that you will be deploying Fedora Commons using a jett
      generate 'newspaper_works:install'
       ```
 6. Update Hyrax initializer file  
-   `nano config/initializers/hyrax.rb` . 
+   `nano config/initializers/hyrax.rb`   
     set the following attributes  
 
    ```
