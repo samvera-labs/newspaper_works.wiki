@@ -11,7 +11,7 @@ The installation instructions below assume the following:
 
 
 # System Requirements
-* [Ruby 2.4](https://www.ruby-lang.org/en/)
+* [Ruby 2.5.3](https://www.ruby-lang.org/en/)
 * [Rails 5.1.6](https://rubyonrails.org/)
 * [Fedora Commons 4.75](https://duraspace.org/fedora/)
 * [Apache Solr 7.7.1](https://lucene.apache.org/solr/)
@@ -52,12 +52,15 @@ Files and Installation notes can be found [here](https://projects.iq.harvard.edu
   `sudo apt-get install tesseract-ocr`
 10. Install libcurl3  
   `sudo apt-get install libcurl3`
-11. Install redis  
-  Instructions and files can be found [here](https://redis.io/download)
-12. Install jetty9  
+11. Install redis-server  
+  `sudo apt-get install redis-server`
+12. Install jetty9 (this will install openjdk libraries 
   `sudo apt-get install jetty9`
 13. Install wget  
   `sudo apt-get install wget`
+
+### single command install all non-ruby/rails dependencies
+  `sudo apt-get install poppler-utils ghostscript imagemagick graphicsmagick libreoffice ffmpeg tesseract-ocr libcurl3 redis-server jetty9 wget` 
 
 ## Deploying Fedora Commons 4.7.5
 These instructions assume that you will be deploying Fedora Commons using a jetty9
@@ -66,13 +69,12 @@ These instructions assume that you will be deploying Fedora Commons using a jett
   `cd /usr/local/jetty9/webapps && sudo wget https://github.com/fcrepo4/fcrepo4/releases/download/fcrepo-4.7.5/fcrepo-webapp-4.7.5.war`
 2. Update the jetty9 configuration for Fedora Commons  
 `sudo nano /etc/default/jetty9`
-
-`
-JAVA_OPTIONS="-Xmx3096m"
-JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.modeshape.configuration=classpath:/config/jdbc-mysql/repository.json"
-JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.home=/[path/to/storage/system]"
-`
-
+    ```
+    # Fedora Commons Settings
+    JAVA_OPTIONS="-Xmx3096m"
+    JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.modeshape.configuration=classpath:/config/jdbc-mysql/repository.json"
+    JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.home=/[path/to/storage/system]"
+    ```
 3. Restart jetty9  
   `sudo service jetty9 restart`
 
