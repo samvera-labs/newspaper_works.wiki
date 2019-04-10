@@ -54,7 +54,7 @@ Files and Installation notes can be found [here](https://projects.iq.harvard.edu
   `sudo apt-get install libcurl3`
 11. Install redis-server  
   `sudo apt-get install redis-server`
-12. Install jetty9 (this will install openjdk libraries 
+12. Install jetty9 (this will install openjdk libraries)  
   `sudo apt-get install jetty9`
 13. Install wget  
   `sudo apt-get install wget`
@@ -65,7 +65,7 @@ Files and Installation notes can be found [here](https://projects.iq.harvard.edu
 ## Deploying Fedora Commons 4.7.5
 These instructions assume that you will be deploying Fedora Commons using a jetty9
 
-1. Download Fedora Commons 4.7.5 to the jetty9 webapps directory  
+1. Download Fedora Commons 4.7.5 to the jetty9 webapps directory   
   `cd /usr/local/jetty9/webapps && sudo wget https://github.com/fcrepo4/fcrepo4/releases/download/fcrepo-4.7.5/fcrepo-webapp-4.7.5.war`
 2. Update the jetty9 configuration for Fedora Commons  
 `sudo nano /etc/default/jetty9`
@@ -75,16 +75,16 @@ These instructions assume that you will be deploying Fedora Commons using a jett
     JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.modeshape.configuration=classpath:/config/jdbc-mysql/repository.json"
     JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.home=/[path/to/storage/system]"
     ```
-3. Restart jetty9  
+3. Restart jetty9 service  
   `sudo service jetty9 restart`
 
 ## Deploying Apache Solr
 
 1. Change directory to /opt   
   `cd /opt`
-2. Download Apache Solr 7.7.1
+2. Download Apache Solr 7.7.1  
   `wget https://www.apache.org/dist/lucene/solr/7.7.1/solr-7.7.1.tgz`
-3. untar solr-7.7.1.tgz
+3. untar solr-7.7.1.tgz  
   `tar xzf solr-7.7.1.tgz.tgz solr-7.7.1/bin/install_solr_service.sh --strip-components=2`
 4. Run the default Apache Solr installation script  
   `sudo bash ./install_solr_service.sh solr_7.7.1.tgz`
@@ -95,13 +95,20 @@ These instructions assume that you will be deploying Fedora Commons using a jett
 ## Installing Newspaper_works
 
 1. Create a new rails application  
-  `rails _5.1.6_ new my_newspaper_application`
-2. Add the following to your applications Gemfile  
+  `rails _5.1.6_ new my_newspaper_application -m https://gist.githubusercontent.com/brianmcbride/ff6ae5efedec1e0de8cd09212f6b9ccf/raw/3246b96faca9bc1d3534c3506f8890705f416648/newspaper_works_template.rb`
+2. (install without template) Add the following to your applications Gemfile  
    ```
    gem 'hyrax', '2.5'  
    gem 'mysql2', '0.5.2'  
+   gem 'sidekiq'
+   gem 'hydra-role-management'
    gem 'newspaper_works', git: 'https://github.com/marriott-library/newspaper_works.git'  
    ```
 3. Run bundle install
   `bundle install`
-4. 
+4. Run generators in the following sequence:    
+    ```
+     generate 'hyrax:install', '-f'
+     generate 'roles'
+     generate 'newspaper_works:install'
+     ```
