@@ -6,16 +6,16 @@ Looking to quickly and easily deploy a Newspaper Works development/test environm
 
 ## Assumptions
 The installation instructions below assume the following:
-* This is a clean [Hyrax 2.5](https://github.com/samvera/hyrax) installation
+* This is a clean [Hyrax 2.5.1](https://github.com/samvera/hyrax) installation
 * Your production environment is [Ubuntu 16.04 LTS](http://releases.ubuntu.com/16.04/)
 
 # System Requirements
-* [Ruby 2.5.3](https://www.ruby-lang.org/en/)
-* [Rails 5.1.6](https://rubyonrails.org/)
+* [Ruby 2.5.5](https://www.ruby-lang.org/en/)
+* [Rails 5.1.7](https://rubyonrails.org/)
 * [Fedora Commons 4.75](https://duraspace.org/fedora/)
-* [Apache Solr 7.7.1](https://lucene.apache.org/solr/)
-* [Hyrax 2.5](https://github.com/samvera/hyrax)
-* [FITS 1.3](https://projects.iq.harvard.edu/fits/home)
+* [Apache Solr 7.7.2](https://lucene.apache.org/solr/)
+* [Hyrax 2.5.1](https://github.com/samvera/hyrax)
+* [FITS 1.4.1](https://projects.iq.harvard.edu/fits/home)
 * [poppler-utils](https://github.com/danigm/poppler)
 * [Ghostscript](https://www.ghostscript.com/)
 * [Redis](https://redis.io/)
