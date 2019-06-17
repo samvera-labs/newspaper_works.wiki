@@ -29,7 +29,7 @@ The installation instructions below assume the following:
 
 ## Setting up the environment and installing dependencies
 
-1. Install Ruby (2.5.3),rbnev, Nginx, Rhusion Passenger, rails (5.1.6), and Database (MySQL or Postgres) 
+1. Install Ruby (2.5.5),rbnev, Nginx, Rhusion Passenger, rails (5.1.7), and Database (MySQL or Postgres) 
     * [Ubuntu 18.04 LTS](https://gorails.com/deploy/ubuntu/18.04) 
     * [Ubuntu 16.04 LTS (recommended)](https://gorails.com/deploy/ubuntu/16.04) 
 2. Install FITS   
@@ -81,12 +81,12 @@ These instructions assume that you will be deploying Fedora Commons using a jett
 
 1. Change directory to /opt   
   `cd /opt`
-2. Download Apache Solr 7.7.1  
-  `wget https://www.apache.org/dist/lucene/solr/7.7.1/solr-7.7.1.tgz`
-3. untar solr-7.7.1.tgz  
-  `tar xzf solr-7.7.1.tgz.tgz solr-7.7.1/bin/install_solr_service.sh --strip-components=2`
+2. Download Apache Solr 7.7.2  
+  `wget https://www.apache.org/dist/lucene/solr/7.7.2/solr-7.7.2.tgz`
+3. untar solr-7.7.2.tgz  
+  `tar xzf solr-7.7.2.tgz.tgz solr-7.7.2/bin/install_solr_service.sh --strip-components=2`
 4. Run the default Apache Solr installation script  
-  `sudo bash ./install_solr_service.sh solr_7.7.1.tgz`
+  `sudo bash ./install_solr_service.sh solr_7.7.2.tgz`
 5. Start Apache solr  
   `sudo service solr start`
 6. Verify solr is running  
@@ -95,7 +95,7 @@ These instructions assume that you will be deploying Fedora Commons using a jett
 ## Installing Newspaper_works
 
 1. Create a new rails application (skip to step 6) 
-  `rails _5.1.6_ new my_newspaper_application -m https://gist.githubusercontent.com/brianmcbride/ff6ae5efedec1e0de8cd09212f6b9ccf/raw/dafa3988ef4aebb6829ee6dc463627db227cfc2b/newspaper_works_template.rb`
+  `rails _5.1.7_ new my_newspaper_application -m https://gist.githubusercontent.com/brianmcbride/ff6ae5efedec1e0de8cd09212f6b9ccf/raw/dafa3988ef4aebb6829ee6dc463627db227cfc2b/newspaper_works_template.rb`
 2. (install without template) Add the following to your applications Gemfile  
    ```
    gem 'hyrax', '2.5.1'  
