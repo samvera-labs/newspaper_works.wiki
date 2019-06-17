@@ -98,10 +98,9 @@ These instructions assume that you will be deploying Fedora Commons using a jett
   `rails _5.1.6_ new my_newspaper_application -m https://gist.githubusercontent.com/brianmcbride/ff6ae5efedec1e0de8cd09212f6b9ccf/raw/19b1cfff0f958b3cc7c146afd615123f3ded2948/newspaper_works_template.rb`
 2. (install without template) Add the following to your applications Gemfile  
    ```
-   gem 'hyrax', '2.5'  
+   gem 'hyrax', '2.5.1'  
    gem 'mysql2', '0.5.2'  
    gem 'sidekiq'
-   gem 'riiif'
    gem 'hydra-role-management'
    gem 'newspaper_works', git: 'https://github.com/marriott-library/newspaper_works.git'  
    ```
