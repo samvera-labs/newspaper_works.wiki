@@ -1,9 +1,9 @@
 # Installing, Developing, and Testing
-Integrating newspaper_works in your Hyrax 2.5 application.
+Integrating newspaper_works in your Hyrax 2.5.x application.
 
 Your [Hyrax 2.5](https://github.com/samvera/hyrax) based application can extend and utilize `newspaper_works`
 
-## Newspaper_works testing site 
+## Newspaper_works testing site
 A public instance of the Newspaper_works gem is available for testing [here](https://newspaperworks.digitalnewspapers.org/). **Note** the public site may not be the latest release of the gem.
 
 ## Extending, Using
@@ -65,26 +65,26 @@ and configure that username in the
 
 ### Test Environment Setup (provisioning of virtual machine)
 
-1. Clone newspaper works samvera-vagrant `git clone https://github.com/marriott-library/samvera-vagrant.git`
-2. Change the directory to the repository `cd samvera-vagrant`
+1. Clone newspaper works samvera-newspapers-vagrant `git clone https://github.com/marriott-library/samvera-newspapers-vagrant.git`
+2. Change the directory to the repository `cd samvera-newspapers-vagrant`
 3. Provision vagrant box by running `vagrant up`
 4. Shell into the machine with `vagrant ssh` or `ssh -p 2222 vagrant@localhost`
 
 ### Using/testing the Newspaper_works application with Vagrant
-* Ensure you're in the samvera-vagrant directory
+* Ensure you're in the samvera-newspapers-vagrant directory
 * Start vagrant box provisioning (incase you have not provisioned the virtual machine)
   - `vagrant up`
 * Shell into vagrant box **three times**
   - `vagrant ssh`
 * First shell (start fcrepo_wrapper)
-  - `cd /home/ubuntu/newspaper_works fcrepo_wrapper --config config/fcrepo_wrapper_test.yml`
+  - `cd /home/vagrant/newspaper_works fcrepo_wrapper --config config/fcrepo_wrapper_test.yml`
 * Second shell (start solr_wrapper)
-  - `cd /home/ubuntu/newspaper_works solr_wrapper --config config/solr_wrapper_test.yml`
+  - `cd /home/vagrant/newspaper_works solr_wrapper --config config/solr_wrapper_test.yml`
 * Third shell testing and development
 * Run spec tests
-  - `cd /home/ubuntu/newspaper_works rake spec`
+  - `cd /home/vagrant/newspaper_works rake spec`
 * Run rails console
-  - `cd /home/ubuntu/newspaper_works rails s`
+  - `cd /home/vagrant/newspaper_works rails s`
 
 ## Development and Testing Setup
 * clone `newspaper_works`:
