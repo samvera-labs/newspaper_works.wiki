@@ -25,3 +25,11 @@ When run, the rake task will:
 * If no depositor is specified, objects will have a `depositor` value of `User.batch_user.user_key` by default.
 * If visibility is not specified, objects will have `visibility` value of `open` by default.
 * A log file of the batch process will be output to your application's `log/ingest.log`.
+
+### Prerequisites
+The ingest script makes the following assumptions:
+1. You have a set of files organized according [NDNP batch files and directory structure specs](https://www.loc.gov/ndnp/guidelines/examples.html).
+2. In the directory specified in the `path` argument, there is a `batch.xml` file that provides a listing of issues in the batch.
+
+For examples of NDNP batches, see http://chroniclingamerica.loc.gov/data/batches/.
+
