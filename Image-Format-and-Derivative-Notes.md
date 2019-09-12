@@ -35,9 +35,10 @@ Hyrax does the following:
 
 * NewspaperWorks generates constituent child pages (Newspaper Page work, as ordered members) of a Newspaper Issue work, and in these page works stores most derivative content.
 * NewspaperWorks provides a pluggable derivative service responsible for running, in sequence, both the default Hyrax derivative service and a handful of derivative service components that output the following types for Newspaper Pages:
-  - **JP2 Image** ([encoding notes]())
+  - **JP2 Image**
     - For grayscale or monochrome images, JP2 images conform as closely as possible to [NDNP JP2 profile](http://www.loc.gov/ndnp/guidelines/docs/NDNP_JP2HistNewsProfile.pdf).
     - JP2 images are created using OpenJPEG 2.0 tools.
+    - _Details on JP2 profile configuration are provided later in this page._
   - **JSON word coordinates** (resulting from running tesseract OCR via [rtesseract](https://github.com/dannnylo/rtesseract))
   - **Plain text** (also via rtesseract)
     - _This is indexed in Solr for page and issue works_.
