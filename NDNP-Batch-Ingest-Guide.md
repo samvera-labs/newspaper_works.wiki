@@ -33,5 +33,5 @@ The ingest script makes the following assumptions:
 1. You have a set of files organized according [NDNP batch files and directory structure specs](https://www.loc.gov/ndnp/guidelines/examples.html).
 2. In the directory specified in the `path` argument, there is a `batch.xml` file that provides a listing of issues in the batch.
 
-For examples of NDNP batches, see http://chroniclingamerica.loc.gov/data/batches/.
+For examples of NDNP batches, see http://chroniclingamerica.loc.gov/data/batches/ or [newspaper_works_fixtures](https://github.com/marriott-library/newspaper_works_fixtures/tree/master/spec/fixtures/files/ndnp).
 
