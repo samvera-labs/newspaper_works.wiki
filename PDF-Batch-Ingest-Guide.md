@@ -20,6 +20,12 @@ When run, the rake task will:
 6. Index OCR text to Solr for full-text searching
 7. Create a word-coordinate JSON derivative file to facilitate page-image search hit highlighting
 8. Add metadata to the created objects (publication date and edition number) based on the PDF filename.
+    * LCCN
+    * publication title
+    * place of publication
+    * publication date
+    * edition number
+
 
 **Notes:**
 * If a `NewspaperTitle` object with the LCCN in the batch already exists, objects will be associated with the existing `NewspaperTitle`.
