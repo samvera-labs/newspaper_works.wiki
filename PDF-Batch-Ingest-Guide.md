@@ -19,7 +19,7 @@ When run, the rake task will:
 5. Attach existing page-level derivatives (ALTO, PDF, JSON, etc.) to the `NewspaperPage` objects
 6. Index OCR text to Solr for full-text searching
 7. Create a word-coordinate JSON derivative file to facilitate page-image search hit highlighting
-8. Add metadata to the created objects based on the PDF filename.
+8. Add metadata to the created objects (publication date and edition number) based on the PDF filename.
 
 **Notes:**
 * If a `NewspaperTitle` object with the LCCN in the batch already exists, objects will be associated with the existing `NewspaperTitle`.
@@ -38,7 +38,6 @@ The ingest script makes the following assumptions:
     * MM represents the 2-digit month
     * DD represents the 2-digit day
     * EE represents the 2-digit edition number (default is 01)
-5. The batch ingest script will use the file name to extract the publication date and edition number, which will be used to populate the NewspaperIssue and NewspaperPage object metadata.
 
 For an example of a PDF batches, see [newspaper_works_fixtures](https://github.com/marriott-library/newspaper_works_fixtures/tree/master/spec/fixtures/files/pdf_batch/sn93059126).
 
