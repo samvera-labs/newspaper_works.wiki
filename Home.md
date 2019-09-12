@@ -47,7 +47,3 @@ and our project's advisory board.
 ## Contact
   * Contact any contributors above by email, or ping us on
     [Samvera Community Slack channel(s)](http://slack.samvera.org/)
-
-![Institute of Museum and Library Services Logo](https://imls.gov/sites/default/files/logo.png)
-![University of Utah Logo](http://www.utah.edu/_images/imagine_u.png)
-![Boston Public Library Logo](https://cor-liv-cdn-static.bibliocommons.com/images/MA-BOSTON-BRANCH/logo.png?1528788420451)
