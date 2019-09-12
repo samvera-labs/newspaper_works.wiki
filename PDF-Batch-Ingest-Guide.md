@@ -45,5 +45,5 @@ The ingest script makes the following assumptions:
     * DD represents the 2-digit day
     * EE represents the 2-digit edition number (default is 01)
 
-For an example of a PDF batches, see [newspaper_works_fixtures](https://github.com/marriott-library/newspaper_works_fixtures/tree/master/spec/fixtures/files/pdf_batch/sn93059126).
+For an example of a PDF batch, see [newspaper_works_fixtures](https://github.com/marriott-library/newspaper_works_fixtures/tree/master/spec/fixtures/files/pdf_batch/sn93059126).
 
