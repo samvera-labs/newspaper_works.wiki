@@ -19,7 +19,7 @@ When run, the rake task will:
 5. Attach existing page-level derivatives (ALTO, PDF, JSON, etc.) to the `NewspaperPage` objects
 6. Index OCR text to Solr for full-text searching
 7. Create a word-coordinate JSON derivative file to facilitate page-image search hit highlighting
-8. Add metadata to the created objects (publication date and edition number) based on the PDF filename.
+8. Add metadata to the created objects based on the directory and file names.
     * LCCN
     * publication title
     * place of publication
