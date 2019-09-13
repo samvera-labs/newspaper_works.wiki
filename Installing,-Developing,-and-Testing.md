@@ -1,7 +1,6 @@
-# Installing, Developing, and Testing
+remaining# Installing, Developing, and Testing
 <!-- TOC -->
 
-- [Installing, Developing, and Testing](#installing-developing-and-testing)
 - [Note](#note)
   - [Installing Newspaper Works](#installing-newspaper-works)
   - [Development Environment](#development-environment)
@@ -9,7 +8,6 @@
 - [System Requirements](#system-requirements)
 - [Getting Started (New Installation)](#getting-started-new-installation)
   - [Setting up the environment and installing dependencies for a new Hyrax installation](#setting-up-the-environment-and-installing-dependencies-for-a-new-hyrax-installation)
-    - [single command install all non-ruby/rails dependencies ( after running below, proceed to [Fedora Commons deployment](Installing and Deploying Fedora Commons 4.7.5))](#single-command-install-all-non-rubyrails-dependencies--after-running-below-proceed-to-fedora-commons-deploymentinstalling-and-deploying-fedora-commons-475)
   - [Installing Fedora Commons 4.7.x](#installing-fedora-commons-47x)
   - [Installing Apache Solr 7.x](#installing-apache-solr-7x)
   - [Installing Newspaper_works](#installing-newspaper_works)
@@ -66,7 +64,7 @@ The installation instructions below assume the following:
     * [File Downloads](https://github.com/harvard-lts/fits/releases)
     * [Installation Notes](https://projects.iq.harvard.edu/fits/get-started-using-fits)
 
-### single command install all non-ruby/rails dependencies ( after running below, proceed to [Fedora Commons deployment](Installing and Deploying Fedora Commons 4.7.5))
+3. Install the remaining dependencies using `apt-get`
   `sudo apt-get install poppler-utils ghostscript imagemagick graphicsmagick libreoffice tesseract-ocr libcurl3 redis-server jetty9 wget`
 
 ## Installing Fedora Commons 4.7.x
