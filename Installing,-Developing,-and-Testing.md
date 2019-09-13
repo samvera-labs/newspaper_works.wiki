@@ -65,13 +65,14 @@ The installation instructions below assume the following:
     * [Installation Notes](https://projects.iq.harvard.edu/fits/get-started-using-fits)
 
 3. Install the remaining dependencies using `apt-get`
-  `sudo apt-get install poppler-utils ghostscript imagemagick graphicsmagick libreoffice tesseract-ocr libcurl3 redis-server jetty9 wget`
+
+   `sudo apt-get install poppler-utils ghostscript imagemagick graphicsmagick libreoffice tesseract-ocr libcurl3 redis-server jetty9 wget`
 
 ## Installing Fedora Commons 4.7.x
-Instructions on installing Fedora Commons 4.x can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
+Instructions for installing Fedora Commons 4.x can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
 
 ## Installing Apache Solr 7.x
-Instructions on installing Apache Solr 7.x can be found [here](https://lucene.apache.org/solr/guide/7_7/installing-solr.html)
+Instructions for installing Apache Solr 7.x can be found [here](https://lucene.apache.org/solr/guide/7_7/installing-solr.html)
 
 
 ## Installing Newspaper_works
@@ -91,21 +92,21 @@ Instructions on installing Apache Solr 7.x can be found [here](https://lucene.ap
   `bundle install`
 4. Ensure that the Fedora.yml and Solr.yml files are properly configured to reflect the environment variables.
 5. Run generators in the following sequence:    
-   ```
-   generate 'hyrax:install', '-f'
-   generate 'roles'
-   generate 'newspaper_works:install'
+  ```
+   generate hyrax:install -f
+   generate roles
+   generate newspaper_works:install
    hyrax:default_admin_set:create
    hyrax:workflow:load
    rails generate newspaper_works:generate
-	 ```
-6. Update Hyrax initializer file  
-   `vim config/initializers/hyrax.rb`   
-    set the following attributes  
    ```
-    config.work_requires_files = false
-    config.iiif_image_server = true
-    config.fits_path = /location/of/fits.sh
+6. Update Hyrax initializer file  
+  `vim config/initializers/hyrax.rb`   
+  set the following attributes  
+  ```
+   config.work_requires_files = false
+   config.iiif_image_server = true
+   config.fits_path = /location/of/fits.sh
    ```
 7. Update the Hyrax production environment variable   
   `vim config/environments/production.rb`  
@@ -116,10 +117,7 @@ Instructions on installing Apache Solr 7.x can be found [here](https://lucene.ap
   `sudo service nginx restart`
 
 ## Application/Site Specific Configuration
-* In order to use some fields in forms, you will want to make sure you
-have a [username for Geonames](http://www.geonames.org/login),
-and configure that username in the
-`config.geonames_username` value in `config/intitializers/hyrax.rb` of your app.
+ * In order to use some fields in forms, you will want to make sure you have a [username for Geonames](http://www.geonames.org/login),and configure that username in the`config.geonames_username` value in `config/intitializers/hyrax.rb` of your app.
 
 - This will help fields such as "Place of Publication" provide autocomplete using the Geonames service/vocabulary.
 
