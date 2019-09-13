@@ -1,5 +1,8 @@
 ## Notes on attachment APIs
 
+# Important Notice
+* NewspaperWorks overrides Hyrax's default `:after_create_fileset` event handler, in order to attach pre-existing derivatives in some ingest use cases.  The file attachment adapters for NewspaperWorks use this callback to allow programmatic assignment of pre-existing derivative files before the primary file's file set has been created for a new work.  The callback ensures that derivative files are attached, stored using Hyrax file/path naming conventions, once the file set has been created.  Because the Hyrax callback registry only allows single subscribers to any event, application developers who overwrite this handler, or integrate other gems that do likewise, must take care to create a custom composition that ensures all work and queued jobs desired run after this object lifecycle event.
+
 ### Observations about popular generalized Ruby attachment APIs
 _In comparing ActiveStorage to Shrine, re: calling semantics for attach, some brief conclusions:_
 
@@ -20,7 +23,7 @@ attachment.derivatives.attach('path/to/page1-alto.xml')
 attachment.derivatives.attach('path/to/page1.jp2')
 ```
 
-#### Pros: 
+#### Pros:
 - Simplest calling interface for authors of new ingest processes.
 - We are not obligated to use default actor stack (not sure if this is a pro or con).
 
@@ -57,7 +60,7 @@ attachment.derivatives.assign('path/to/page1.jp2')
 attachment.commit!
 ```
 
-#### Pros: 
+#### Pros:
 - In behavior, closest to OOTB Hyrax (e.g. uploading through a browser).
 - Less likely to have implementation blind-spots that create rough edges, or lack of fit-finish.
   - Therefore mitigate additional risk of incomplete ingest and time-consuming repeat?
