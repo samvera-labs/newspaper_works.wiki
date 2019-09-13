@@ -73,8 +73,8 @@ The installation instructions below assume the following:
 Instructions on installing Fedora Commons 4.x can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
 
 ## Installing Apache Solr 7.x
-Instructions on installing Apache Solr 7.x can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
-https://lucene.apache.org/solr/guide/7_7/installing-solr.html
+Instructions on installing Apache Solr 7.x can be found [here](https://lucene.apache.org/solr/guide/7_7/installing-solr.html)
+
 
 ## Installing Newspaper_works
 
