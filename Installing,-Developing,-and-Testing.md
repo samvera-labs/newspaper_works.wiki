@@ -1,29 +1,23 @@
 # Installing, Developing, and Testing
-
 <!-- TOC -->
+
 - [Installing, Developing, and Testing](#installing-developing-and-testing)
 - [Note](#note)
   - [Installing Newspaper Works](#installing-newspaper-works)
   - [Development Environment](#development-environment)
   - [Assumptions](#assumptions)
 - [System Requirements](#system-requirements)
-- [Getting Started](#getting-started)
-  - [Setting up the environment and installing dependencies](#setting-up-the-environment-and-installing-dependencies)
-    - [single command install all non-ruby/rails dependencies](#single-command-install-all-non-rubyrails-dependencies)
+- [Getting Started (New Installation)](#getting-started-new-installation)
+  - [Setting up the environment and installing dependencies for a new Hyrax installation](#setting-up-the-environment-and-installing-dependencies-for-a-new-hyrax-installation)
+    - [single command install all non-ruby/rails dependencies ( after running below, proceed to [Fedora Commons deployment](Installing and Deploying Fedora Commons 4.7.5))](#single-command-install-all-non-rubyrails-dependencies--after-running-below-proceed-to-fedora-commons-deploymentinstalling-and-deploying-fedora-commons-475)
   - [Installing and Deploying Fedora Commons 4.7.5](#installing-and-deploying-fedora-commons-475)
   - [Deploying Apache Solr](#deploying-apache-solr)
   - [Installing Newspaper_works](#installing-newspaper_works)
-    - [need to complete instructions [WIP]](#need-to-complete-instructions-wip)
-  - [Extending, Using](#extending-using)
-    - [Ingest, Application Interface](#ingest-application-interface)
-    - [Application/Site Specific Configuration](#applicationsite-specific-configuration)
-  - [Application/Site Specific Configuration](#applicationsite-specific-configuration-1)
+  - [Application/Site Specific Configuration](#applicationsite-specific-configuration)
   - [Development and Testing with Vagrant](#development-and-testing-with-vagrant)
-    - [Host System Requirements (install these before proceeding)](#host-system-requirements-install-these-before-proceeding)
-    - [Test Environment Setup (provisioning of virtual machine)](#test-environment-setup-provisioning-of-virtual-machine)
-    - [Using/testing the Newspaper_works application with Vagrant](#usingtesting-the-newspaper_works-application-with-vagrant)
-  - [Development and Testing Setup](#development-and-testing-setup)
-  - [Newspaper_works testing site](#newspaper_works-testing-site)
+  - [Public Newspaper_works testing site](#public-newspaper_works-testing-site)
+    - [Ingest, Application Interface](#ingest-application-interface)
+
 <!-- /TOC -->
 
 Integrating newspaper_works in your Hyrax 2.5.x application.
@@ -212,54 +206,11 @@ and configure that username in the
     desired run after this object lifecycle event.
 
 ## Development and Testing with Vagrant
+A custom vagrant setup has been created for users to develop and test
+the Newspapers_works application. Additional information about the vagrant setup
+can be found at the [samvera-newspapers-vagrant](https://github.com/marriott-library/samvera-newspapers-vagrant) project site.
 
-### Host System Requirements (install these before proceeding)
-
-* [Vagrant](https://www.vagrantup.com/) version 1.8.3+
-* [VirtualBox](https://www.virtualbox.org/) version 5.1.38+
-
-### Test Environment Setup (provisioning of virtual machine)
-
-1. Clone newspaper works samvera-newspapers-vagrant `git clone https://github.com/marriott-library/samvera-newspapers-vagrant.git`
-2. Change the directory to the repository `cd samvera-newspapers-vagrant`
-3. Provision vagrant box by running `vagrant up`
-4. Shell into the machine with `vagrant ssh` or `ssh -p 2222 vagrant@localhost`
-
-### Using/testing the Newspaper_works application with Vagrant
-* Ensure you're in the samvera-newspapers-vagrant directory
-* Start vagrant box provisioning (incase you have not provisioned the virtual machine)
-  - `vagrant up`
-* Shell into vagrant box **three times**
-  - `vagrant ssh`
-* First shell (start fcrepo_wrapper)
-  - `cd /home/vagrant/newspaper_works fcrepo_wrapper --config config/fcrepo_wrapper_test.yml`
-* Second shell (start solr_wrapper)
-  - `cd /home/vagrant/newspaper_works solr_wrapper --config config/solr_wrapper_test.yml`
-* Third shell testing and development
-* Run spec tests
-  - `cd /home/vagrant/newspaper_works rake spec`
-* Run rails console
-  - `cd /home/vagrant/newspaper_works rails s`
-
-## Development and Testing Setup
-* clone `newspaper_works`:
-  - `git clone https://github.com/marriott-library/newspaper_works.git`
-* Install Gem and dependencies:
-  - `bundle install`
-* Generate internal testing application
-  - `rake engine_cart:generate`
-* Each in a distinct terminal session, run Solr and Fedora Commons Wrappers:
-  - `solr_wrapper --config config/solr_wrapper_test.yml`
-  - `fcrepo_wrapper --config config/fcrepo_wrapper_test.yml`
-* Now you can either:
-  - Run tests via `rake spec` in the root of the `newspaper_works` gem.
-  - Run an interactive Rails console in the generated testing app:
-    - `rails`
-* For development, you may want to include a clone of `newspaper_works`
-  in your app's Gemfile, either via `github:` or by `path:` in a local
-  Gemfile used only for local development of your app.
-
-## Newspaper_works testing site
+## Public Newspaper_works testing site
 A public instance of the Newspaper_works gem is available for testing [here](https://newspaperworks.digitalnewspapers.org/). **Note** the public site may not be the latest release of the gem.
 
 ### Ingest, Application Interface
