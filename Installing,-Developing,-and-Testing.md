@@ -40,16 +40,16 @@ Looking to quickly and easily deploy a Newspaper Works development/test environm
 
 ## Assumptions
 The installation instructions below assume the following:
-* This is a clean [Hyrax 2.5.1](https://github.com/samvera/hyrax) installation
+* This is a clean [Hyrax 2.5.x](https://github.com/samvera/hyrax) installation
 * Your production environment is [Ubuntu 16.04 LTS](http://releases.ubuntu.com/16.04/)
 
 # System Requirements
 * [Ruby 2.5.5](https://www.ruby-lang.org/en/)
 * [Rails 5.1.7](https://rubyonrails.org/)
 * [OpenJDK 11](https://openjdk.java.net/projects/jdk/11/)
-* [Fedora Commons 4.75](https://duraspace.org/fedora/)
-* [Apache Solr 7.7.2](https://lucene.apache.org/solr/)
-* [Hyrax 2.5.1](https://github.com/samvera/hyrax)
+* [Fedora Commons 4.73+](https://duraspace.org/fedora/)
+* [Apache Solr 7.x](https://lucene.apache.org/solr/)
+* [Hyrax 2.5.x](https://github.com/samvera/hyrax)
 * [FITS 1.4.1](https://projects.iq.harvard.edu/fits/home)
 * [Sidekiq](https://sidekiq.org/)
 * [Redis](https://redis.io/)
@@ -57,20 +57,22 @@ The installation instructions below assume the following:
 * [Ghostscript](https://www.ghostscript.com/)
 * [ImageMagick](https://www.imagemagick.org/script/index.php)
 * [LibreOffice](https://www.libreoffice.org/)
-* [Tesseract](https://github.com/tesseract-ocr/tesseract)
+* [Tesseract 3.x](https://github.com/tesseract-ocr/tesseract)
 * [libcurl3](https://packages.ubuntu.com/search?keywords=libcurl3)
+* [jetty9](https://www.eclipse.org/jetty/)
 
-# Getting Started
+# Getting Started (New Installation)
 
-## Setting up the environment and installing dependencies
+## Setting up the environment and installing dependencies for a new Hyrax installation
 
 1. Install Ruby (2.5.5), rails (5.1.7), rbnev, Nginx, Phusion Passenger, and Database (MySQL or Postgres)
     * [Ubuntu 18.04 LTS](https://gorails.com/deploy/ubuntu/18.04)
     * [Ubuntu 16.04 LTS (recommended built in jp2 support)](https://gorails.com/deploy/ubuntu/16.04)
-2. Install FITS   
-Files and Installation notes can be found [here](https://projects.iq.harvard.edu/fits/get-started-using-fits)
+2. Install FITS (1.4.1 recommended)
+    * [File Downloads](https://github.com/harvard-lts/fits/releases)
+    * [Installation Notes](https://projects.iq.harvard.edu/fits/get-started-using-fits)
 
-### single command install all non-ruby/rails dependencies
+### single command install all non-ruby/rails dependencies ( after running below, proceed to [Fedora Commons deployment](Installing and Deploying Fedora Commons 4.7.5))
   `sudo apt-get install poppler-utils ghostscript imagemagick graphicsmagick libreoffice tesseract-ocr libcurl3 redis-server jetty9 wget`
 
 3. Install poppler-utils  
@@ -95,7 +97,8 @@ Files and Installation notes can be found [here](https://projects.iq.harvard.edu
   `sudo apt-get install wget`
 
 ## Installing and Deploying Fedora Commons 4.7.5
-These instructions assume that you will be deploying Fedora Commons using jetty9
+These instructions assume that you will be deploying Fedora Commons using jetty9.
+Additional notes about installing Fedora Commons can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
 
 1. Download Fedora Commons 4.7.5 to the jetty9 webapps directory   
   `cd /usr/local/jetty9/webapps && sudo wget https://github.com/fcrepo4/fcrepo4/releases/download/fcrepo-4.7.5/fcrepo-webapp-4.7.5.war`
@@ -105,7 +108,7 @@ These instructions assume that you will be deploying Fedora Commons using jetty9
     # Fedora Commons Settings
     JAVA_OPTIONS="-Xmx4096m"
     JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.modeshape.configuration=classpath:/config/jdbc-mysql/repository.json"
-    JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.home=/[path/to/storage/system]"
+    JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.home=/path/to/storage/system"
     ```
 3. Restart jetty9 service  
   `sudo service jetty9 restart`
@@ -113,6 +116,9 @@ These instructions assume that you will be deploying Fedora Commons using jetty9
   `curl 127.0.0.1:8080/fedora-4.7.5/rest/`
 
 ## Deploying Apache Solr
+These instructions assume that you will be deploying Apache Solr in a separate JVM container.
+Additional notes about installing Apache Solr can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
+https://lucene.apache.org/solr/guide/7_7/installing-solr.html
 
 1. Change directory to /opt   
   `cd /opt`
@@ -148,9 +154,12 @@ These instructions assume that you will be deploying Fedora Commons using jetty9
    generate 'hyrax:install', '-f'
    generate 'roles'
    generate 'newspaper_works:install'
+   hyrax:default_admin_set:create
+   hyrax:workflow:load
+   rails generate newspaper_works:generate
 	 ```
 6. Update Hyrax initializer file  
-   `nano config/initializers/hyrax.rb`   
+   `vim config/initializers/hyrax.rb`   
     set the following attributes  
    ```
     config.work_requires_files = false
@@ -158,28 +167,12 @@ These instructions assume that you will be deploying Fedora Commons using jetty9
     config.fits_path = /location/of/fits.sh
    ```
 7. Update the Hyrax production environment variable   
-  `nano config/environments/production.rb`  
+  `vim config/environments/production.rb`  
    set the following attributes   
   `config.public_file_server.enabled = true`
 
-
-### need to complete instructions [WIP]
-
-
-
-
-## Extending, Using
-
-* Add `gem 'newspaper_works', :git => 'https://github.com/marriott-library/newspaper_works.git'`
-	to your Gemfile.
-* Run `bundle install`
-* Run `rails generate newspaper_works:generate`
-
-### Ingest, Application Interface
-
-_See [wiki](https://github.com/marriott-library/newspaper_works/wiki)_.
-
-### Application/Site Specific Configuration
+8. Restart Nginx service
+  `sudo service nginx restart`
 
 ## Application/Site Specific Configuration
 * In order to use some fields in forms, you will want to make sure you
@@ -268,3 +261,6 @@ and configure that username in the
 
 ## Newspaper_works testing site
 A public instance of the Newspaper_works gem is available for testing [here](https://newspaperworks.digitalnewspapers.org/). **Note** the public site may not be the latest release of the gem.
+
+### Ingest, Application Interface
+  _See [wiki](https://github.com/marriott-library/newspaper_works/wiki)_.
