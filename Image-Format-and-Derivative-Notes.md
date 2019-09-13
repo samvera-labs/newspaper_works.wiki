@@ -8,7 +8,7 @@ _This page describes how NewspaperWorks handles derivative and image creation fo
 * NDNP batch ingest
   - Support original NDNP batches including TIFF primary, as well as sample batches with TIFF original omitted (in which case, NewspaperWorks creates a TIFF for use based other images included in sample batch for page).
   - Pre-existing derivatives (ALTO, JP2, PDF)
-  - _Issue PDFs are created from ._
+  - _NewspaperIssue PDFs are created from PDF derivatives ingested into and stored on NewspaperPage works; issue PDFs are stored as a primary file._
   - All derivatives enumerated below are created for page, thumbnail is created for issue from PDF.
 
 ## What Hyrax Does for Derivatives, Out of the Box
