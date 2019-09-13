@@ -69,63 +69,12 @@ The installation instructions below assume the following:
 ### single command install all non-ruby/rails dependencies ( after running below, proceed to [Fedora Commons deployment](Installing and Deploying Fedora Commons 4.7.5))
   `sudo apt-get install poppler-utils ghostscript imagemagick graphicsmagick libreoffice tesseract-ocr libcurl3 redis-server jetty9 wget`
 
-3. Install poppler-utils  
-  `sudo apt-get install poppler-utils`
-4. Install ghostscript  
-  `sudo apt-get install ghostscript`
-5. Install ImageMagic  
-  `sudo apt-get install imagemagick`
-6. Install graphicsmagick  
-  `sudo apt-get install graphicsmagick`
-7. Install LibreOffice   
- `sudo apt-get install libreoffice`
-8. Install TesseractOCR  
-  `sudo apt-get install tesseract-ocr`
-9. Install libcurl3  
-  `sudo apt-get install libcurl3`
-10. Install redis-server  
-  `sudo apt-get install redis-server`
-11. Install jetty9 (this will install openjdk libraries)  
-  `sudo apt-get install jetty9`
-12. Install wget  
-  `sudo apt-get install wget`
+## Installing Fedora Commons 4.7.x
+Instructions on installing Fedora Commons 4.x can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
 
-## Installing and Deploying Fedora Commons 4.7.5
-These instructions assume that you will be deploying Fedora Commons using jetty9.
-Additional notes about installing Fedora Commons can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
-
-1. Download Fedora Commons 4.7.5 to the jetty9 webapps directory   
-  `cd /usr/local/jetty9/webapps && sudo wget https://github.com/fcrepo4/fcrepo4/releases/download/fcrepo-4.7.5/fcrepo-webapp-4.7.5.war`
-2. Update the jetty9 configuration for Fedora Commons  
-`sudo vim /etc/default/jetty9`
-    ```
-    # Fedora Commons Settings
-    JAVA_OPTIONS="-Xmx4096m"
-    JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.modeshape.configuration=classpath:/config/jdbc-mysql/repository.json"
-    JAVA_OPTIONS="${JAVA_OPTIONS} -Dfcrepo.home=/path/to/storage/system"
-    ```
-3. Restart jetty9 service  
-  `sudo service jetty9 restart`
-4. Verify that Fedora Commons is running  
-  `curl 127.0.0.1:8080/fedora-4.7.5/rest/`
-
-## Deploying Apache Solr
-These instructions assume that you will be deploying Apache Solr in a separate JVM container.
-Additional notes about installing Apache Solr can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
+## Installing Apache Solr 7.x
+Instructions on installing Apache Solr 7.x can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
 https://lucene.apache.org/solr/guide/7_7/installing-solr.html
-
-1. Change directory to /opt   
-  `cd /opt`
-2. Download Apache Solr 7.7.2  
-  `wget https://www.apache.org/dist/lucene/solr/7.7.2/solr-7.7.2.tgz`
-3. untar solr-7.7.2.tgz  
-  `tar xzf solr-7.7.2.tgz.tgz solr-7.7.2/bin/install_solr_service.sh --strip-components=2`
-4. Run the default Apache Solr installation script  
-  `sudo bash ./install_solr_service.sh solr_7.7.2.tgz`
-5. Start Apache solr  
-  `sudo service solr start`
-6. Verify solr is running  
-  `curl 127.0.0.1:8983/solr/`
 
 ## Installing Newspaper_works
 
