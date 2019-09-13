@@ -54,6 +54,8 @@
 
 ## SEO Features
 
+| Feature | How to enable | Since: |
+| ------- | ------------- | ------------------- |
 | Persistent URLs | automatically enabled | 1.0
 | SEO friendly URLs | automatically enabled | 1.0
 
