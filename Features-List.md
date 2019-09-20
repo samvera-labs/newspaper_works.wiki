@@ -2,11 +2,11 @@
 
 | Feature | Description |
 | ------- | ------------------- |
-| Newspaper content models | Includes Hyrax work types for `NewspaperTitle` (publication), `NewspaperContainer` (microform reel or bound volume), `NewspaperIssue`, `NewspaperPage`, and `NewspaperArticle`. See [Data Model](../wiki/Newspaper-Data-Model) for more info.
-| Newspapers metadata | In addition to Hyrax's BasicMetadata module, each model includes content-type-specific metadata fields for rich description. See [Metadata Profile](../Metadata-Profile) for more info.
-| NDNP batch ingest | Batch ingest of files conforming to NDNP digitization specs via a command-line rake task. See the [NDNP Batch Ingest Guide](../NDNP-Batch-Ingest-Guide) for more info.
-| PDF ingest | NewspaperWorks supports single-item ingest (via the Hyrax UI) or batch ingest (via a command-line rake task) of issue-level PDF files. PDFs are split into component pages, OCR'd, and derivative files are created for each page. See the [PDF Batch Ingest Guide](../PDF-Batch-Ingest-Guide) for more info. 
-| TIFF image ingest | Batch ingest of page-level TIFF or JP2 files (that may not have existing ALTO or OCR files) via a command-line rake task. See the [TIFF or JP2 Batch Ingest Guide](../TIFF-or-JP2-Batch-Ingest-Guide) for more info.
+| Newspaper content models | Includes Hyrax work types for `NewspaperTitle` (publication), `NewspaperContainer` (microform reel or bound volume), `NewspaperIssue`, `NewspaperPage`, and `NewspaperArticle`. See [Data Model](../wiki/Newspapers-Data-Model) for more info.
+| Newspapers metadata | In addition to Hyrax's BasicMetadata module, each model includes content-type-specific metadata fields for rich description. See [Metadata Profile](../wiki/Metadata-Profile) for more info.
+| NDNP batch ingest | Batch ingest of files conforming to NDNP digitization specs via a command-line rake task. See the [NDNP Batch Ingest Guide](../wiki/NDNP-Batch-Ingest-Guide) for more info.
+| PDF ingest | NewspaperWorks supports single-item ingest (via the Hyrax UI) or batch ingest (via a command-line rake task) of issue-level PDF files. PDFs are split into component pages, OCR'd, and derivative files are created for each page. See the [PDF Batch Ingest Guide](../wiki/PDF-Batch-Ingest-Guide) for more info. 
+| TIFF image ingest | Batch ingest of page-level TIFF or JP2 files (that may not have existing ALTO or OCR files) via a command-line rake task. See the [TIFF or JP2 Batch Ingest Guide](../wiki/TIFF-or-JP2-Batch-Ingest-Guide) for more info.
 | PDF derivative generation | A PDF for each page will be created during batch ingest. An issue-level PDF will be compiled during NDNP or TIFF/JP2 page-level batch ingest.
 | JPEG200 derivative generation | A JPEG2000 file for each page will be created during batch ingest to support deep zooming viewer functionality. (If it does not already exist.)
 | TIFF derivative generation | A TIFF master file for each page will be created during batch ingest to support long-term preservation. (If it does not already exist.)
