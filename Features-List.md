@@ -2,7 +2,7 @@
 
 | Feature | Description |
 | ------- | ------------------- |
-| Newspaper content models | Includes Hyrax work types for `NewspaperTitle` (publication), `NewspaperContainer` (microform reel or bound volume), `NewspaperIssue`, `NewspaperPage`, and `NewspaperArticle`. See [Data Model](../Newspaper-Data-Model) for more info.
+| Newspaper content models | Includes Hyrax work types for `NewspaperTitle` (publication), `NewspaperContainer` (microform reel or bound volume), `NewspaperIssue`, `NewspaperPage`, and `NewspaperArticle`. See [Data Model](../wiki/Newspaper-Data-Model) for more info.
 | Newspapers metadata | In addition to Hyrax's BasicMetadata module, each model includes content-type-specific metadata fields for rich description. See [Metadata Profile](../Metadata-Profile) for more info.
 | NDNP batch ingest | Batch ingest of files conforming to NDNP digitization specs via a command-line rake task. See the [NDNP Batch Ingest Guide](../NDNP-Batch-Ingest-Guide) for more info.
 | PDF ingest | NewspaperWorks supports single-item ingest (via the Hyrax UI) or batch ingest (via a command-line rake task) of issue-level PDF files. PDFs are split into component pages, OCR'd, and derivative files are created for each page. See the [PDF Batch Ingest Guide](../PDF-Batch-Ingest-Guide) for more info. 
