@@ -3,11 +3,11 @@ NewspaperWorks provides functionality for batch ingest of page-level TIFF or JP2
 ### How to run it
 To invoke the rake task, run the following command from the home directory of your application:
 ```
-$ rake newspaper_works:ingest_tiff_issues -- --path=/path/to/your/pages/batch
+$ rake newspaper_works:ingest_issues -- --path=/path/to/your/pages/batch
 ```
 In addition to `path`, the rake task also accepts arguments for `admin_set`, `depositor`, and `visibility`, as in:
 ```
-$ rake newspaper_works:ingest_tiff_issues -- --path=/path/to/your/pages/batch --admin_set=admin_set/default --depositor=admin_user@example.com --visibility=open
+$ rake newspaper_works:ingest_issues -- --path=/path/to/your/pages/batch --admin_set=admin_set/default --depositor=admin_user@example.com --visibility=open
 ```
 
 ### What it does
