@@ -66,7 +66,7 @@ The installation instructions below assume the following:
 
 3. Install the remaining dependencies using `apt-get`
 
-   `sudo apt-get install poppler-utils ghostscript imagemagick graphicsmagick libreoffice tesseract-ocr libcurl3 redis-server jetty9 wget`
+   `sudo apt-get install poppler-utils ghostscript imagemagick libreoffice tesseract-ocr libcurl3 redis-server jetty9 wget`
 
 ## Installing Fedora Commons 4.7.x
 Instructions for installing Fedora Commons 4.x can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
