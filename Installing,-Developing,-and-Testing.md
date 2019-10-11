@@ -28,12 +28,12 @@ This software is **still under development** so the installation instructions he
 ## Installing Newspaper Works
 
 ## Development Environment
-Looking to quickly and easily deploy a Newspaper Works development/test environment? Check out our [Newspaper_works vagrant box](https://github.com/marriott-library/samvera-newspapers-vagrant)
+Looking to quickly and easily deploy a NewspaperWorks development/test environment? Check out our [NewspaperWorks vagrant box](https://github.com/marriott-library/samvera-newspapers-vagrant)
 
 ## Assumptions
 The installation instructions below assume the following:
 * This is a clean [Hyrax 2.5.x](https://github.com/samvera/hyrax) installation
-* Your production environment is [Ubuntu 16.04 LTS](http://releases.ubuntu.com/16.04/)
+* Your production environment is [Ubuntu 18.04 LTS](http://releases.ubuntu.com/16.04/)
 
 # System Requirements
 * [Ruby 2.5.5](https://www.ruby-lang.org/en/)
@@ -75,11 +75,18 @@ Instructions for installing Fedora Commons 4.x can be found [here](https://wiki.
 Instructions for installing Apache Solr 7.x can be found [here](https://lucene.apache.org/solr/guide/7_7/installing-solr.html)
 
 
-## Installing Newspaper_works
+## Installing NewspaperWorks
 
-1. Create a new rails application (skip to step 6)
-  `rails _5.1.7_ new my_newspaper_application -m https://gist.githubusercontent.com/brianmcbride/ff6ae5efedec1e0de8cd09212f6b9ccf/raw/dafa3988ef4aebb6829ee6dc463627db227cfc2b/newspaper_works_template.rb`
-2. (install without template) Add the following to your applications Gemfile  
+Using a template:
+1. Create a new rails application from template:
+`rails _5.1.7_ new my_newspaper_application -m https://gist.githubusercontent.com/brianmcbride/ff6ae5efedec1e0de8cd09212f6b9ccf/raw/dafa3988ef4aebb6829ee6dc463627db227cfc2b/newspaper_works_template.rb`
+
+_Skip to step 6 below..._
+
+Without template
+1. Create a new rails application:
+`rails _5.1.7_ new my_newspaper_application`
+2. Add the following to your application's Gemfile  
    ```
    gem 'hyrax', '2.5.1'  
    gem 'mysql2', '0.5.2'  
@@ -88,9 +95,8 @@ Instructions for installing Apache Solr 7.x can be found [here](https://lucene.a
    gem 'newspaper_works', :git => 'https://github.com/marriott-library/newspaper_works.git'
 	 gsub_file 'Gemfile', /^gem ["']sqlite3["']$/, 'gem "sqlite3", "~> 1.3.0"'  
    ```
-3. Run bundle install
-  `bundle install`
-4. Ensure that the Fedora.yml and Solr.yml files are properly configured to reflect the environment variables.
+3. Run `bundle install`
+4. Ensure that the `config/fedora.yml` and `config/solr.yml` files are properly configured to reflect the environment variables.
 5. Run generators in the following sequence:    
   ```
    generate hyrax:install -f
@@ -100,21 +106,21 @@ Instructions for installing Apache Solr 7.x can be found [here](https://lucene.a
    hyrax:workflow:load
    rails generate newspaper_works:generate
    ```
-6. Update Hyrax initializer file  
-  `vim config/initializers/hyrax.rb`   
+6. Edit Hyrax initializer file `config/initializers/hyrax.rb`   
   set the following attributes  
   ```
    config.work_requires_files = false
    config.iiif_image_server = true
    config.fits_path = /location/of/fits.sh
+   config.geonames_username = 'your geonames.org username'
    ```
 7. Update the Hyrax production environment variable   
   `vim config/environments/production.rb`  
    set the following attributes   
   `config.public_file_server.enabled = true`
 
-8. Restart Nginx service
-  `sudo service nginx restart`
+8. Start the Rails server
+  `rails s`
 
 ## Application/Site Specific Configuration
  * In order to use some fields in forms, you will want to make sure you have a [username for Geonames](http://www.geonames.org/login),and configure that username in the`config.geonames_username` value in `config/intitializers/hyrax.rb` of your app.
@@ -158,5 +164,3 @@ can be found at the [samvera-newspapers-vagrant](https://github.com/marriott-lib
 ## Public Newspaper_works testing site
 A public instance of the Newspaper_works gem is available for testing [here](https://newspaperworks.digitalnewspapers.org/). **Note** the public site may not be the latest release of the gem.
 
-### Ingest, Application Interface
-  _See [wiki](https://github.com/marriott-library/newspaper_works/wiki)_.
