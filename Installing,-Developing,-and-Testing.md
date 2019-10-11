@@ -77,13 +77,13 @@ Instructions for installing Apache Solr 7.x can be found [here](https://lucene.a
 
 ## Installing NewspaperWorks
 
-Using a template:
+**Using a template:**
 1. Create a new rails application from template:
 `rails _5.1.7_ new my_newspaper_application -m https://gist.githubusercontent.com/brianmcbride/ff6ae5efedec1e0de8cd09212f6b9ccf/raw/dafa3988ef4aebb6829ee6dc463627db227cfc2b/newspaper_works_template.rb`
 
 _Skip to step 6 below..._
 
-Without template
+**Without template:**
 1. Create a new rails application:
 `rails _5.1.7_ new my_newspaper_application`
 2. Add the following to your application's Gemfile  
