@@ -28,12 +28,10 @@ This software is **still under development** so the installation instructions he
 ## Installing Newspaper Works
 
 ## Development Environment
-Looking to quickly and easily deploy a NewspaperWorks development/test environment? Check out our [NewspaperWorks vagrant box](https://github.com/marriott-library/samvera-newspapers-vagrant)
+Looking to quickly and easily deploy a NewspaperWorks development/test environment? Check out the [NewspaperWorks vagrant box](https://github.com/marriott-library/samvera-newspapers-vagrant).
 
 ## Assumptions
-The installation instructions below assume the following:
-* This is a clean [Hyrax 2.5.x](https://github.com/samvera/hyrax) installation
-* Your production environment is [Ubuntu 18.04 LTS](http://releases.ubuntu.com/16.04/)
+* For best results, we recommend running the application in [Ubuntu 18.04 LTS](http://releases.ubuntu.com/18.04/).
 
 # System Requirements
 * [Ruby 2.5.5](https://www.ruby-lang.org/en/)
@@ -57,16 +55,16 @@ The installation instructions below assume the following:
 
 ## Setting up the environment and installing dependencies for a new Hyrax installation
 
-1. Install Ruby (2.5.5), rails (5.1.7), rbnev, Nginx, Phusion Passenger, and Database (MySQL or Postgres)
-    * [Ubuntu 18.04 LTS](https://gorails.com/deploy/ubuntu/18.04)
-    * [Ubuntu 16.04 LTS (recommended built in jp2 support)](https://gorails.com/deploy/ubuntu/16.04)
+1. Install Ruby (2.5.5), Rails (5.1.7), rbnev, database, etc.
+    * [Ubuntu 18.04 LTS](https://gorails.com/deploy/ubuntu/18.04) (recommended)
+    * [Ubuntu 16.04 LTS](https://gorails.com/deploy/ubuntu/16.04)
 2. Install FITS (1.4.1 recommended)
     * [File Downloads](https://github.com/harvard-lts/fits/releases)
     * [Installation Notes](https://projects.iq.harvard.edu/fits/get-started-using-fits)
 
-3. Install the remaining dependencies using `apt-get`
+3. Install the remaining dependencies using `apt-get`:
 
-   `sudo apt-get install poppler-utils ghostscript imagemagick libreoffice tesseract-ocr libcurl3 redis-server jetty9 wget`
+`sudo apt-get install poppler-utils ghostscript imagemagick libreoffice tesseract-ocr libcurl3 redis-server jetty9 wget`
 
 ## Installing Fedora Commons 4.7.x
 Instructions for installing Fedora Commons 4.x can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
@@ -77,35 +75,18 @@ Instructions for installing Apache Solr 7.x can be found [here](https://lucene.a
 
 ## Installing NewspaperWorks
 
-**Using a template:**
-1. Create a new rails application from template:
-`rails _5.1.7_ new my_newspaper_application -m https://gist.githubusercontent.com/brianmcbride/ff6ae5efedec1e0de8cd09212f6b9ccf/raw/dafa3988ef4aebb6829ee6dc463627db227cfc2b/newspaper_works_template.rb`
+1. Create a new Rails application using the [Hyrax 2.5.x instructions](https://github.com/samvera/hyrax/tree/2.x-stable#creating-a-hyrax-based-app).
 
-_Skip to step 6 below..._
-
-**Without template:**
-1. Create a new rails application:
-`rails _5.1.7_ new my_newspaper_application`
 2. Add the following to your application's Gemfile  
    ```
-   gem 'hyrax', '2.5.1'  
-   gem 'mysql2', '0.5.2'  
-   gem 'sidekiq'
-   gem 'hydra-role-management'
-   gem 'newspaper_works', :git => 'https://github.com/marriott-library/newspaper_works.git'
-	 gsub_file 'Gemfile', /^gem ["']sqlite3["']$/, 'gem "sqlite3", "~> 1.3.0"'  
+   gem 'newspaper_works' 
    ```
 3. Run `bundle install`
 4. Ensure that the `config/fedora.yml` and `config/solr.yml` files are properly configured to reflect the environment variables.
 5. Run generators in the following sequence:    
   ```
-   generate hyrax:install -f
-   generate roles
-   generate newspaper_works:install
-   hyrax:default_admin_set:create
-   hyrax:workflow:load
    rails generate newspaper_works:generate
-   ```
+  ```
 6. Edit Hyrax initializer file `config/initializers/hyrax.rb`   
   set the following attributes  
   ```
