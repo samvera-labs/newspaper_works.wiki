@@ -104,7 +104,7 @@ Instructions for installing Apache Solr 7.x can be found [here](https://lucene.a
   `rails s`
 
 ## Application/Site Specific Configuration
- * In order to use some fields in forms, you will want to make sure you have a [username for Geonames](http://www.geonames.org/login),and configure that username in the`config.geonames_username` value in `config/intitializers/hyrax.rb` of your app.
+ * In order to use some fields in forms, you will want to make sure you have a [Geonames username](http://www.geonames.org/login), and configure that username in the `config.geonames_username` value in `config/intitializers/hyrax.rb` of your app.
 
 - This will help fields such as "Place of Publication" provide autocomplete using the Geonames service/vocabulary.
 
