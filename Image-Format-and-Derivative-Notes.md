@@ -42,10 +42,11 @@ Hyrax does the following:
     - For grayscale or monochrome images, JP2 images conform as closely as possible to [NDNP JP2 profile](http://www.loc.gov/ndnp/guidelines/docs/NDNP_JP2HistNewsProfile.pdf).
     - JP2 images are created using OpenJPEG 2.0 tools.
     - _Details on JP2 profile configuration are provided later in this page._
-  - **JSON word coordinates** (resulting from running tesseract OCR via [rtesseract](https://github.com/dannnylo/rtesseract))
-  - **Plain text** (also via rtesseract)
+  - **JSON word coordinates** (resulting from running [tesseract OCR](https://github.com/tesseract-ocr/)), and extracting coordinates from hOCR.
+  - **Plain text** (also via tesseract, preserving line breaks found in OCR)
     - _This is indexed in Solr for page and issue works_.
-  - **ALTO XML** (also via rtesseract)
+  - **ALTO 2.0 XML**
+    - _(also via tesseract, containing word coordinates, but without block or line segmentation).  This process is lossy from hOCR original, but is sufficient for preservation of word coordinates for highlighting._
   - **PDF** (_if primary file is not a PDF_, creates 150ppi page images within)
   - **Thumbnail** (via Hyrax default plugin)
 * Some ingests (e.g. NDNP batch, TIFF/JP2 batch) will build an issue PDF from the constituent page PDF derivatives, once available.
