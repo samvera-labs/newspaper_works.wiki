@@ -78,21 +78,20 @@ Hyrax does the following:
 
 ## System dependencies for image processing by NewspaperWorks
 
-- Ubuntu 16.04 (xenial) or later:
+- Ubuntu 18.04 ("bionic"), Ubuntu 16.04 ("xenial"), or later:
   - ghostscript
   - poppler-utils
   - tesseract-ocr
   - libopenjp2-tools
   - imagemagick
-  - graphicsmagick
 - Ubuntu 14.04 (trusty) substitutions:
   - libopenjpeg-tools _(1.x, in lieu of libopenjp2-tools 2.x)_
+  - _Note: Ubuntu 14.04 is no longer officially supported or tested by the NewspaperWorks development team._
 - macOS / homebrew:
   - openjpeg
   - imagemagick
   - poppler
   - tesseract
-  - graphicsmagick
   - openjpeg
 
 
