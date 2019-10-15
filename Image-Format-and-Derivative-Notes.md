@@ -2,14 +2,17 @@ _This page describes how NewspaperWorks handles derivative and image creation fo
 
 ## Ingest scenarios supported by NewspaperWorks
 
-* PDF issue upload
-  - _Automatic creation of constituent child page works._
-  - All derivatives enumerated below are created for page, thumbnail is created for issue from PDF.
+* PDF issue upload (single or batch)
+  - Automatic creation of constituent child Page works.
+  - All derivatives enumerated below are created for Page, thumbnail is created for Issue from PDF.
 * NDNP batch ingest
   - Support original NDNP batches including TIFF primary, as well as sample batches with TIFF original omitted (in which case, NewspaperWorks creates a TIFF for use based other images included in sample batch for page).
   - Pre-existing derivatives (ALTO, JP2, PDF)
-  - _NewspaperIssue PDFs are created from PDF derivatives ingested into and stored on NewspaperPage works; issue PDFs are stored as a primary file._
-  - All derivatives enumerated below are created for page, thumbnail is created for issue from PDF.
+  - NewspaperIssue PDFs are created from PDF derivatives ingested into and stored on NewspaperPage works; issue PDFs are stored as a primary file.
+  - All derivatives enumerated below are created for page, thumbnail is created for issue from compiled PDF.
+* TIFF or JP2 page batch upload
+  - Automatic creation of parent Issue works.
+  - All derivatives enumerated below are created for page, thumbnail is created for Issue from compiled PDF.
 
 ## What Hyrax Does for Derivatives, Out of the Box
 
