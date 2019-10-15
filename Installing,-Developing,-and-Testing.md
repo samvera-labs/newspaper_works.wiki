@@ -142,6 +142,6 @@ A custom vagrant setup has been created for users to develop and test
 the Newspapers_works application. Additional information about the vagrant setup
 can be found at the [samvera-newspapers-vagrant](https://github.com/marriott-library/samvera-newspapers-vagrant) project site.
 
-## Public Newspaper_works testing site
-A public instance of the Newspaper_works gem is available for testing [here](https://newspaperworks.digitalnewspapers.org/). **Note** the public site may not be the latest release of the gem.
+## Public NewspaperWorks testing site
+A public instance of the NewspaperWorks gem is [available for testing](https://newspaperworks.digitalnewspapers.org/). **Note** the public site may not be running the latest release of the gem.
 
