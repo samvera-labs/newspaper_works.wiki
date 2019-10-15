@@ -42,7 +42,7 @@ and our project's advisory board.
  * [Samvera Community](http://samvera.org/) - Samvera™ is the new name for Hydra. Samvera is a grass-roots, open source community creating best in class digital asset management solutions for Libraries, Archives, Museums and others.
  * [Samvera on Github](https://github.com/samvera/) - Officially supported and maintained Samvera gems and applications for Digital Repository management
  * [Newspapers in Samvera IMLS Grant (formerly Hydra)](https://www.imls.gov/grants/awarded/lg-70-17-0043-17) - The official grant award for the project.
- * [National Digital Newspapers Program NDNP](https://www.loc.gov/ndnp/)
+ * [National Digital Newspapers Program (NDNP)](https://www.loc.gov/ndnp/)
 
 ## Contact
   * Contact any contributors above by email, or ping us on
