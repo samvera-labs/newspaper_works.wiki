@@ -19,7 +19,7 @@ When run, the rake task will:
 5. Index OCR text to Solr for full-text searching
 6. Create a word-coordinate JSON derivative file to facilitate page-image search hit highlighting
 7. Compile an issue-level PDF object from page files and attach as primary file to each `NewspaperIssue` object
-8. Add metadata to the created objects from the corresponding XML manifest files in the batch. (See [mapping](https://github.com/marriott-library/newspaper_works/wiki/NDNP-XML-to-NewspaperWorks-metadata-profile-mapping).)
+8. Add metadata to the created objects from the corresponding XML manifest files in the batch. (See [mapping](../wiki/NDNP-XML-to-NewspaperWorks-metadata-profile-mapping).)
 
 **Notes:**
 * If a `NewspaperTitle` object with the LCCN in the batch already exists, objects will be associated with the existing `NewspaperTitle`.
