@@ -116,9 +116,29 @@ Structural metadata example:
 We will need to: 
 * use the corresponding `<TextBlock>` and `<ComposedBlock>` elements to establish which `NewspaperPage` object(s) should be associated with a `NewspaperArticle`
 * extract the bounding box values of the `<TextBlock>` and `<ComposedBlock>` elements that make up an article
-  * How should these values be stored on `NewspaperArticle` objects?
+  * What type of structure would this have?
+  * Data modeling could get tricky -- articles may have multiple bounding boxes on multiple pages, so we need to be able to associate a bounding box (or array of boxes) with a `NewspaperPage` id.
+  * Should these be combined into a single uber-box for each page?
+  * Should these values be stored as metadata on `NewspaperArticle` objects?
     * What predicate should be used?
-    * Should these be combined into a single uber-box for each page?
-    * Data modeling could get tricky -- articles may have multiple bounding boxes on multiple pages, so we need to be able to associate a bounding box (or array of boxes) with a `NewspaperPage` id.
+    * could maybe store value as JSON string?
+  * Should we create an additional JSON derivative file to hold this data?
+    * Would be stored with `NewspaperArticle`
 
+Possible data structure:
+* we don't bother trying to list actual Page ids here, just keep things in order
+* boxes encoded as `[minX, minY, width, height]`
+```json
+{
+  "pages": [
+    [
+      [834, 620, 926, 178],
+      [146, 191, 3475, 4323]
+    ],
+    [
+      [753, 834, 549, 404]
+    ]
+  ]
+}
+```
 
