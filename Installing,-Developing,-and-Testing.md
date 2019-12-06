@@ -45,6 +45,7 @@ Looking to quickly and easily deploy a NewspaperWorks development/test environme
 * [Redis](https://redis.io/)
 * [poppler-utils](https://github.com/danigm/poppler)
 * [Ghostscript](https://www.ghostscript.com/)
+* [libopenjp2-tools](https://www.openjpeg.org/) — _command-line tools for Open JPEG 2000_.
 * [ImageMagick](https://www.imagemagick.org/script/index.php)
 * [LibreOffice](https://www.libreoffice.org/)
 * [Tesseract 3.x](https://github.com/tesseract-ocr/tesseract)
