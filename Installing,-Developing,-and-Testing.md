@@ -41,14 +41,13 @@ Looking to quickly and easily deploy a NewspaperWorks development/test environme
 * [Apache Solr 7.x](https://lucene.apache.org/solr/)
 * [Hyrax 2.5.x](https://github.com/samvera/hyrax)
 * [FITS 1.4.1](https://projects.iq.harvard.edu/fits/home)
-* [Sidekiq](https://sidekiq.org/)
+* [Sidekiq](https://sidekiq.org/) (_or another background-job processing framework like [Resque](https://github.com/resque/resque) or [Sneakers](https://github.com/jondot/sneakers)_)
 * [Redis](https://redis.io/)
-* [poppler-utils](https://github.com/danigm/poppler)
-* [Ghostscript](https://www.ghostscript.com/)
-* [libopenjp2-tools](https://www.openjpeg.org/) — _command-line tools for Open JPEG 2000_.
-* [ImageMagick](https://www.imagemagick.org/script/index.php)
-* [LibreOffice](https://www.libreoffice.org/)
-* [Tesseract 3.x](https://github.com/tesseract-ocr/tesseract)
+* [poppler-utils](https://github.com/danigm/poppler) (_extract image metadata from PDFs_)
+* [Ghostscript](https://www.ghostscript.com/) (_extract images and text from PDFs_)
+* [libopenjp2-tools](https://www.openjpeg.org/) (_command-line tools for JP2 file read/write_)
+* [ImageMagick](https://www.imagemagick.org/script/index.php) (_extract image metadata, create derivatives_)
+* [Tesseract 3.x](https://github.com/tesseract-ocr/tesseract) (_OCR engine_)
 * [libcurl3](https://packages.ubuntu.com/search?keywords=libcurl3)
 * [jetty9](https://www.eclipse.org/jetty/)
 
@@ -65,7 +64,7 @@ Looking to quickly and easily deploy a NewspaperWorks development/test environme
 
 3. Install the remaining dependencies using `apt-get`:
 
-`sudo apt-get install poppler-utils ghostscript imagemagick libreoffice tesseract-ocr libcurl3 redis-server jetty9 wget`
+`sudo apt-get install poppler-utils ghostscript imagemagick libopenjp2-tools libreoffice tesseract-ocr libcurl3 redis-server jetty9 wget`
 
 ## Installing Fedora Commons 4.7.x
 Instructions for installing Fedora Commons 4.x can be found [here](https://wiki.duraspace.org/display/FEDORA4x/Deploying+Fedora+4+Complete+Guide)
