@@ -121,6 +121,8 @@ We will need to:
   * Should these be combined into a single uber-box for each page?
   * Should these values be stored as metadata on `NewspaperArticle` objects?
     * What predicate should be used?
+      * [rdau:stringsOfCoordinatePairs.en](http://rdaregistry.info/Elements/u/stringsOfCoordinatePairs.en) ?
+      * [schema:polygon](http://schema.org/polygon) ?
     * could maybe store value as JSON string?
   * Should we create an additional JSON derivative file to hold this data?
     * Would be stored with `NewspaperArticle`
