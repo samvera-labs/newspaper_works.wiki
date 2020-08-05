@@ -92,7 +92,6 @@ Hyrax does the following:
   - imagemagick
   - poppler
   - tesseract
-  - openjpeg
 
 
 ## JP2 profiles (for OpenJPEG 2000)
